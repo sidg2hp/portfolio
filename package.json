@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "test": "npm run lint && npm run build",
+    "test": "npm run lint && npm run test:experiments && npm run build",
+    "test:experiments": "node --import tsx --test src/lib/experiments.test.ts",
     "start": "tsx server.ts"
   },
   "dependencies": {

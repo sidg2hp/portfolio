@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -10,25 +10,34 @@ import {
   Mail,
   MapPin,
   Sparkles,
-} from 'lucide-react';
-import { achievements, experience, experienceHistory, profile, projects } from '../../content/profile';
+} from "lucide-react";
+import {
+  achievements,
+  experience,
+  experienceHistory,
+  profile,
+  projects,
+} from "../../content/profile";
 
 const buildTimeline = [
   {
-    label: '2023',
-    title: 'Started at IIT Roorkee',
-    detail: 'BS-MS Mathematics and Computing',
+    label: "2023",
+    title: "Started at IIT Roorkee",
+    detail: "BS-MS Mathematics and Computing",
   },
   {
-    label: '2024–25',
-    title: 'Built applied AI systems',
-    detail: 'Agentic search, transcript RAG, and recommendation products',
+    label: "2024–25",
+    title: "Built applied AI systems",
+    detail: "Agentic search, transcript RAG, and recommendation products",
   },
-  {
-    label: 'Apr–Jun 2026',
-    title: experience.role,
-    detail: `${experience.organization} · ${experience.period}`,
-  },
+  ...experienceHistory
+    .slice()
+    .reverse()
+    .map((item) => ({
+      label: item.period,
+      title: item.role,
+      detail: item.organization,
+    })),
 ];
 
 export const RecruiterApp: React.FC = () => {
@@ -103,11 +112,16 @@ export const RecruiterApp: React.FC = () => {
         </a>
       </nav>
 
-      <section className="recruiter-app-section" aria-labelledby="recruiter-app-work-heading">
+      <section
+        className="recruiter-app-section"
+        aria-labelledby="recruiter-app-work-heading"
+      >
         <div className="recruiter-app-section-heading">
           <div>
             <p className="recruiter-app-label">SELECTED WORK</p>
-            <h2 id="recruiter-app-work-heading">Three systems worth a closer look.</h2>
+            <h2 id="recruiter-app-work-heading">
+              Three systems worth a closer look.
+            </h2>
           </div>
           <span className="recruiter-app-section-count">03 PROJECTS</span>
         </div>
@@ -116,19 +130,29 @@ export const RecruiterApp: React.FC = () => {
             <article className="recruiter-app-project-card" key={project.title}>
               <div className="recruiter-app-project-topline">
                 <span>{project.number}</span>
-                <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} on GitHub`}>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${project.title} on GitHub`}
+                >
                   <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
               </div>
               <p className="recruiter-app-project-type">{project.type}</p>
               <h3>{project.title}</h3>
-              <p className="recruiter-app-project-description">{project.description}</p>
+              <p className="recruiter-app-project-description">
+                {project.description}
+              </p>
               <ul className="recruiter-app-project-highlights">
                 {project.highlights.slice(0, 2).map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
-              <div className="recruiter-app-project-stack" aria-label={`${project.title} technology stack`}>
+              <div
+                className="recruiter-app-project-stack"
+                aria-label={`${project.title} technology stack`}
+              >
                 {project.stack.slice(0, 5).map((technology) => (
                   <span key={technology}>{technology}</span>
                 ))}
@@ -138,7 +162,10 @@ export const RecruiterApp: React.FC = () => {
         </div>
       </section>
 
-      <section className="recruiter-app-split-section" aria-label="Experience and achievements">
+      <section
+        className="recruiter-app-split-section"
+        aria-label="Experience and achievements"
+      >
         <div className="recruiter-app-panel">
           <div className="recruiter-app-section-heading">
             <div>
@@ -147,20 +174,25 @@ export const RecruiterApp: React.FC = () => {
             </div>
             <BriefcaseBusiness size={20} aria-hidden="true" />
           </div>
-          {experienceHistory.map(experience => <article className="recruiter-app-experience-card" key={experience.organization}>
-            <div className="recruiter-app-experience-heading">
-              <div>
-                <h3>{experience.role}</h3>
-                <p>{experience.organization}</p>
+          {experienceHistory.map((experience) => (
+            <article
+              className="recruiter-app-experience-card"
+              key={experience.organization}
+            >
+              <div className="recruiter-app-experience-heading">
+                <div>
+                  <h3>{experience.role}</h3>
+                  <p>{experience.organization}</p>
+                </div>
+                <span>{experience.period}</span>
               </div>
-              <span>{experience.period}</span>
-            </div>
-            <ul>
-              {experience.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
-              ))}
-            </ul>
-          </article>)}
+              <ul>
+                {experience.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
         </div>
 
         <div className="recruiter-app-panel">
@@ -181,20 +213,30 @@ export const RecruiterApp: React.FC = () => {
         </div>
       </section>
 
-      <section className="recruiter-app-timeline-section" aria-labelledby="recruiter-app-timeline-heading">
+      <section
+        className="recruiter-app-timeline-section"
+        aria-labelledby="recruiter-app-timeline-heading"
+      >
         <div className="recruiter-app-section-heading">
           <div>
             <p className="recruiter-app-label">BUILD TIMELINE</p>
-            <h2 id="recruiter-app-timeline-heading">A short path from fundamentals to shipped systems.</h2>
+            <h2 id="recruiter-app-timeline-heading">
+              A short path from fundamentals to shipped systems.
+            </h2>
           </div>
           <CalendarDays size={20} aria-hidden="true" />
         </div>
         <ol className="recruiter-app-timeline">
           {buildTimeline.map((milestone) => (
             <li className="recruiter-app-timeline-item" key={milestone.label}>
-              <span className="recruiter-app-timeline-marker" aria-hidden="true" />
+              <span
+                className="recruiter-app-timeline-marker"
+                aria-hidden="true"
+              />
               <div>
-                <span className="recruiter-app-timeline-date">{milestone.label}</span>
+                <span className="recruiter-app-timeline-date">
+                  {milestone.label}
+                </span>
                 <h3>{milestone.title}</h3>
                 <p>{milestone.detail}</p>
               </div>

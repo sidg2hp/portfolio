@@ -1,0 +1,629 @@
+/* SIDG OS: an explorable portfolio workspace, with real apps and adjustable surroundings. */
+.ubuntu-desktop-shell[data-wallpaper] {
+  background: #151121;
+  color: #f2edff;
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+.ubuntu-desktop-shell[data-wallpaper] .ubuntu-wallpaper {
+  background:
+    radial-gradient(ellipse at 65% 35%, #62349185, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, #204c7866, transparent 60%), #151121;
+  position: fixed;
+  inset: 0;
+}
+.ubuntu-desktop-shell[data-wallpaper="blueprint"] .ubuntu-wallpaper {
+  background:
+    linear-gradient(#7bd4ff0d 1px, transparent 1px),
+    linear-gradient(90deg, #7bd4ff0d 1px, transparent 1px),
+    radial-gradient(ellipse at 70% 30%, #115183, #06213d);
+  background-size:
+    35px 35px,
+    35px 35px,
+    100% 100%;
+}
+.ubuntu-desktop-shell[data-wallpaper="sunset"] .ubuntu-wallpaper {
+  background:
+    radial-gradient(ellipse at 75% 75%, #ffae5888, transparent 55%),
+    radial-gradient(ellipse at 30% 25%, #ae4e7777, transparent 55%), #2b1829;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: calc(100% - 210px);
+  max-width: 1140px;
+  margin: 85px auto 35px;
+  padding-left: 20px;
+  z-index: 2;
+  pointer-events: auto;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome-kicker {
+  font:
+    12px "DM Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  color: #c7a9ff;
+  margin-bottom: 20px;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome h1 {
+  font-size: clamp(2rem, 3.7vw, 3.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 400;
+  color: #efedf7;
+  margin-bottom: 20px;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome h1 > strong {
+  font-weight: 700;
+  color: #dfcfff;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome > p {
+  font-size: 14px;
+  color: #c3b5d1;
+  line-height: 1.8;
+  max-width: none;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome-actions {
+  margin-top: 20px;
+  gap: 12px;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-welcome-actions button {
+  font:
+    12px "DM Mono",
+    monospace;
+  min-height: 44px;
+  padding: 11px 16px;
+  border-color: #ae8cd877;
+  background: #1c132d66;
+  color: #e2d2fb;
+}
+.ubuntu-desktop-shell[data-wallpaper] .desktop-icons,
+.ubuntu-desktop-shell[data-wallpaper] .desktop-shortcut-note {
+  display: none;
+}
+.desktop-workbench {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 210px);
+  max-width: 1140px;
+  margin: 0 auto 40px;
+  padding-left: 20px;
+}
+.desktop-workbench-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font:
+    11px "DM Mono",
+    monospace;
+  color: #b59bcf;
+  margin-bottom: 17px;
+}
+.desktop-build-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.desktop-build-grid > button {
+  border: 1px solid #ad8ccd66;
+  background: #1a1229a6;
+  backdrop-filter: blur(20px);
+  border-radius: 9px;
+  box-shadow: 0 12px 25px #0003;
+  min-height: 150px;
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.desktop-build-grid > button:hover {
+  transform: translateY(-5px);
+  border-color: #d0b4ff;
+}
+.desktop-build-grid > button > span {
+  font:
+    10px "DM Mono",
+    monospace;
+  color: #bd9ce3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.desktop-build-grid strong {
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+  color: #efdefe;
+  font-weight: 700;
+  margin: 16px 0 8px;
+}
+.desktop-build-grid small {
+  font-size: 12px;
+  color: #b8a6c7;
+  line-height: 1.7;
+}
+.desktop-tool-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+.desktop-tool-row > button {
+  border: 1px solid #ac86cc44;
+  background: #1b13275c;
+  border-radius: 8px;
+  padding: 17px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  color: #ddc2fa;
+  font-size: 14px;
+}
+.desktop-tool-row small {
+  display: block;
+  font:
+    10px/1.8 "DM Mono",
+    monospace;
+  color: #a993bc;
+  margin-top: 4px;
+}
+.desktop-tool-row > button:hover {
+  background: #3f285b88;
+}
+.desktop-personalize {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    11px "DM Mono",
+    monospace;
+  width: calc(100% - 210px);
+  max-width: 1140px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-bottom: 100px;
+  color: #ae96c7;
+}
+.desktop-personalize > span {
+  margin-right: 10px;
+}
+.desktop-personalize > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border: 1px solid #ad8ccd55;
+  border-radius: 5px;
+  font:
+    11px "DM Mono",
+    monospace;
+  color: #c7b2dd;
+}
+.desktop-personalize > button[aria-pressed="true"] {
+  border-color: #d7b3ff;
+  background: #5b338e66;
+  color: #ecdcff;
+}
+.desktop-personalize i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #a77fdd;
+}
+.desktop-personalize > button:nth-of-type(2) i {
+  background: #65baf2;
+}
+.desktop-personalize > button:nth-of-type(3) i {
+  background: #efa56e;
+}
+.ubuntu-desktop-shell[data-wallpaper] .ubuntu-topbar {
+  z-index: 500;
+  background: #140f20ed;
+  border-bottom: 1px solid #b191ce44;
+  height: 34px;
+}
+.ubuntu-desktop-shell[data-wallpaper] .topbar-left button,
+.ubuntu-desktop-shell[data-wallpaper] .topbar-right button {
+  min-height: 30px;
+}
+.ubuntu-desktop-shell[data-wallpaper] .ubuntu-dock {
+  z-index: 490;
+  background: #1a1325ce;
+  border-right: 1px solid #ad8ccd44;
+}
+.ubuntu-desktop-shell[data-wallpaper] .activities-backdrop {
+  z-index: 600;
+}
+.workspace-titlebar {
+  height: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 0 12px 0 17px;
+  background: #2a2135;
+  border-bottom: 1px solid #a581ce44;
+  color: #e9def6;
+  touch-action: none;
+  user-select: none;
+}
+.workspace-titlebar > span {
+  font-size: 13px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.workspace-titlebar > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.workspace-titlebar button {
+  height: 32px;
+  width: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #e8d7fc;
+  cursor: pointer;
+}
+.workspace-titlebar button:hover {
+  background: #6e528044;
+}
+.workspace-titlebar .workspace-close {
+  background: #a369e3;
+  color: #fff;
+}
+.workspace-titlebar .workspace-close:hover {
+  background: #b987f2;
+}
+.ubuntu-window {
+  background: #18131f;
+  box-shadow: 0 35px 100px #0008;
+  outline: 1px solid #4b385c;
+}
+.ubuntu-window.is-focused {
+  outline-color: #a581ce;
+}
+.workspace-window-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #18131f;
+  color: #f1e8fa;
+}
+.workspace-project-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #83649b88;
+  background: #120e19;
+  padding: 14px;
+  margin: 20px 25px;
+  color: #c5a4e2;
+}
+.workspace-project-search > input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: none;
+  font:
+    14px "Manrope",
+    sans-serif;
+  outline: none;
+  color: #f2e7ff;
+}
+.workspace-project-search:focus-within {
+  outline: 2px solid #b688e8;
+  outline-offset: 3px;
+}
+.workspace-resume {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #28212f;
+  min-height: 400px;
+}
+.workspace-resume header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px;
+  flex-wrap: wrap;
+  background: #221a2b;
+  color: #e3d3f4;
+}
+.workspace-resume header > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workspace-resume header strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.workspace-resume label {
+  font:
+    11px "DM Mono",
+    monospace;
+  color: #b9a0cd;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.workspace-resume select {
+  background: #342640;
+  color: #e8d4f9;
+  border: 1px solid #8a6b9f;
+  padding: 9px;
+  border-radius: 4px;
+  max-width: 190px;
+  font-size: 12px;
+}
+.workspace-resume a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #e6d7f5;
+  background: #533574;
+  border: 1px solid #9874b6;
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+.workspace-resume iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 250px;
+  border: 0;
+  background: #e4dfeb;
+}
+.workspace-resume > p {
+  padding: 13px 17px;
+  margin: 0;
+  font:
+    11px/1.8 "DM Mono",
+    monospace;
+  color: #b7a1c9;
+}
+.ubuntu-desktop-shell .projects-app-card-description,
+.ubuntu-desktop-shell .projects-app-recruiter-summary,
+.ubuntu-desktop-shell .projects-app-highlights,
+.ubuntu-desktop-shell .recruiter-app-intro,
+.ubuntu-desktop-shell .recruiter-app-project-description,
+.ubuntu-desktop-shell .about-section-block p,
+.ubuntu-desktop-shell .recruiter-app-experience-card ul {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.ubuntu-desktop-shell .projects-app-card-title {
+  font-size: 21px;
+}
+.ubuntu-desktop-shell .projects-app-project-list {
+  padding-bottom: 35px;
+}
+.ubuntu-desktop-shell .recruiter-app-experience-card {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ffffff14;
+}
+.ubuntu-desktop-shell .recruiter-app-project-highlights {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ubuntu-desktop-shell .monitor-timeline-card {
+  margin-bottom: 20px;
+}
+.ubuntu-desktop-shell :focus-visible {
+  outline: 2px solid #d6b5ff;
+  outline-offset: 4px;
+}
+.studio-return {
+  background: #c4a1f5;
+  color: #24142f;
+  border-color: #e5cbff;
+  bottom: 18px;
+  right: 20px;
+  font-size: 12px;
+  z-index: 700;
+}
+@media (max-width: 1000px) {
+  .desktop-build-grid strong {
+    font-size: 1.2rem;
+  }
+  .desktop-tool-row {
+    gap: 10px;
+  }
+  .desktop-tool-row > button {
+    padding: 13px;
+    font-size: 12px;
+  }
+  .desktop-tool-row small {
+    font-size: 9px;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .desktop-welcome,
+  .desktop-workbench,
+  .desktop-personalize {
+    width: calc(100% - 150px);
+  }
+}
+@media (max-width: 760px) {
+  .ubuntu-desktop-shell[data-wallpaper] {
+    height: 100dvh;
+    overflow-y: auto;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .desktop-welcome {
+    width: calc(100% - 36px);
+    margin: 65px auto 25px;
+    padding-left: 0;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .desktop-welcome h1 {
+    font-size: 2.3rem;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .desktop-welcome-kicker {
+    font-size: 10px;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .desktop-welcome > p {
+    font-size: 12px;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .desktop-welcome-actions button {
+    font-size: 10px;
+    padding: 10px 12px;
+  }
+  .desktop-workbench {
+    width: calc(100% - 36px);
+    padding-left: 0;
+    margin-bottom: 25px;
+  }
+  .desktop-workbench-heading {
+    font-size: 9px;
+    gap: 12px;
+  }
+  .desktop-build-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .desktop-build-grid > button {
+    min-height: 100px;
+    padding: 16px;
+  }
+  .desktop-build-grid strong {
+    font-size: 1.35rem;
+    margin: 8px 0 5px;
+  }
+  .desktop-build-grid small {
+    font-size: 12px;
+  }
+  .desktop-tool-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .desktop-tool-row > button {
+    min-height: 66px;
+    padding: 15px;
+    font-size: 13px;
+  }
+  .desktop-tool-row small {
+    font-size: 11px;
+  }
+  .desktop-personalize {
+    width: calc(100% - 36px);
+    padding-left: 0;
+    flex-wrap: wrap;
+    padding-bottom: 160px;
+  }
+  .desktop-personalize > span {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .ubuntu-dock {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 62px;
+    flex-direction: row;
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding: 6px 8px;
+    border-top: 1px solid #ad8ccd44;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .dock-button {
+    flex-shrink: 0;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .dock-divider {
+    width: 1px;
+    height: 30px;
+  }
+  .studio-return {
+    bottom: 75px;
+    right: 13px;
+    font-size: 10px;
+    padding: 8px 12px;
+  }
+  .workspace-titlebar {
+    padding-left: 12px;
+  }
+  .workspace-titlebar button {
+    height: 34px;
+    width: 34px;
+  }
+  .workspace-project-search {
+    margin: 15px;
+    padding: 12px;
+  }
+  .workspace-project-search > input {
+    font-size: 12px;
+  }
+  .workspace-resume header {
+    padding: 13px;
+    gap: 14px;
+  }
+  .workspace-resume header > div {
+    gap: 10px;
+  }
+  .workspace-resume label {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .workspace-resume select {
+    flex: 1;
+    max-width: 210px;
+  }
+  .workspace-resume a {
+    font-size: 11px;
+  }
+  .ubuntu-desktop-shell .recruiter-app-intro,
+  .ubuntu-desktop-shell .recruiter-app-project-description,
+  .ubuntu-desktop-shell .about-section-block p,
+  .ubuntu-desktop-shell .recruiter-app-experience-card ul {
+    font-size: 14px;
+  }
+  .ubuntu-desktop-shell .projects-app-card-toggle {
+    padding: 18px 12px;
+  }
+  .ubuntu-desktop-shell .projects-app-project-list {
+    padding: 0 12px 30px;
+  }
+  .ubuntu-desktop-shell .projects-app-card-description {
+    font-size: 13px;
+  }
+  .ubuntu-desktop-shell .projects-app-card-title {
+    font-size: 18px;
+  }
+  .ubuntu-desktop-shell .projects-app-card-number {
+    font-size: 9px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .activities-backdrop {
+    position: fixed;
+    inset: 34px 0 62px;
+  }
+  .ubuntu-desktop-shell[data-wallpaper]
+    .topbar-left
+    > button:nth-of-type(n + 2) {
+    display: none;
+  }
+  .ubuntu-desktop-shell[data-wallpaper] .topbar-clock {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ubuntu-desktop-shell[data-wallpaper] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
