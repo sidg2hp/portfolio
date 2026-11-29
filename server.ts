@@ -1,5 +1,5 @@
 import express from 'express';
-import { projects, skills, experienceHistory, achievements } from './src/content/profile';
+import { projects, skills, experienceHistory, achievements } from './src/content/profile.ts';
 import { createServer as createViteServer } from 'vite';
 import Database from 'better-sqlite3';
 import path from 'path';

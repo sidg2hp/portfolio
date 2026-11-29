@@ -134,3 +134,5 @@ The redesign was grounded in the supplied resumes and public repositories review
 ## Release verification
 
 After building and starting the production server, run `node scripts/smoke.mjs http://localhost:4180`. After the existing Render auto-deploy finishes, run `node scripts/smoke.mjs https://sidg.dev`. The read-only checks cover the release marker, actual JS/CSS assets, current project and experience APIs, all resume variants, and sharing assets.
+
+The Docker runtime explicitly includes `src/content/`, which Express imports for shared project and experience data. After `npm run build`, run `npm run test:runtime` with the pinned Node version to start a server from only the files listed in the Docker runtime stage and execute the production smoke checks. This catches packaging omissions that a full-checkout preview cannot detect.

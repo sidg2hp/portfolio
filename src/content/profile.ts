@@ -1,4 +1,4 @@
-import { caseStudies, experiences } from './showcase';
+import { caseStudies, experiences } from './showcase.ts';
 
 export const profile = {
   name: 'Siddhartha Goswami',

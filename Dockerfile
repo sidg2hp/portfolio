@@ -18,6 +18,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY --from=build /app/public ./public
 COPY --from=build /app/server.ts ./server.ts
+COPY --from=build /app/src/content ./src/content
 COPY --from=build /app/portfolio.db ./portfolio.db
 COPY --from=build /app/tsconfig.json ./tsconfig.json
 
