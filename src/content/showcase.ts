@@ -12,6 +12,8 @@ export interface CaseStudy {
   stack: string[];
   flow: string[];
   repo: string;
+  demo?: string;
+  demoNote?: string;
   metric: string;
   metricLabel: string;
   visual:
@@ -74,6 +76,8 @@ export const caseStudies: CaseStudy[] = [
     stack: ["PyTorch", "CNN–BiLSTM", "MFCC", "FastAPI", "Next.js"],
     flow: ["Audio", "40 MFCC features", "CNN blocks", "BiLSTM", "Class scores"],
     repo: "https://github.com/sidg2hp/EchoMind",
+    demo: "https://echomind-sidg.vercel.app",
+    demoNote: "Runs the trained model on CPU through a verified ONNX export. Upload or record speech for real inference.",
     metric: "0.8423",
     metricLabel: "repository-reported macro F1 · RAVDESS split",
     visual: "audio",
@@ -103,6 +107,8 @@ export const caseStudies: CaseStudy[] = [
       "Discovery UI",
     ],
     repo: "https://github.com/sidg2hp/FlixPulse",
+    demo: "https://flixpulse-sidg.vercel.app",
+    demoNote: "The live demo rebuilds SVD and item KNN on a separate 1M-rating subset. It serves precomputed rankings for 30 anonymized profiles; its evaluation differs from the original report.",
     metric: "5.7M",
     metricLabel: "ratings in the documented subset",
     visual: "recommendation",
@@ -161,6 +167,8 @@ export const caseStudies: CaseStudy[] = [
       "Cited answer",
     ],
     repo: "https://github.com/sidg2hp/enterprise-knowledge",
+    demo: "https://knowwise-sidg.vercel.app",
+    demoNote: "Try the sample corpus or upload TXT/Markdown. The free demo runs BM25 and local GraphRAG with extractive cited answers. Your corpus stays in your browser and request-scoped server storage.",
     metric: "6",
     metricLabel: "enterprise domains",
     visual: "graph",

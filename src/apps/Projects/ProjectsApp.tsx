@@ -342,6 +342,7 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({
                 })) ??
               [];
             const projectId = getProjectId(project);
+            const liveDemo = caseStudies.find(item => item.repo === project.link)?.demo;
 
             return (
               <article
@@ -488,6 +489,7 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({
                     </div>
 
                     <div className="projects-app-detail-footer">
+                      {liveDemo && <a className="projects-app-source-link" href={liveDemo} target="_blank" rel="noreferrer"><Sparkles size={15} aria-hidden="true" />Try live demo<ArrowRight size={14} aria-hidden="true" /></a>}
                       <a
                         className="projects-app-source-link"
                         href={project.link}

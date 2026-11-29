@@ -270,6 +270,7 @@ export function FeaturedBuilds({
                 <button onClick={() => onSelect(project)}>
                   Open case study <span>+</span>
                 </button>
+                {project.demo && <a className="s-button" href={project.demo} target="_blank" rel="noreferrer">Try live demo ↗</a>}
               </div>
             </motion.article>
           ))}

@@ -772,6 +772,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
+                  {selected.demo && <section className="s-case-section"><h3>Try the live build</h3><p>{selected.demoNote}</p><a className="s-button" href={selected.demo} target="_blank" rel="noreferrer"><Play size={16} /> Launch demo <ExternalLink size={14} /></a></section>}
                   <a
                     className="s-button"
                     href={selected.repo}
