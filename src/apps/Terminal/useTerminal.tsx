@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../../store/useStore';
 import axios from 'axios';
 import { Loader2 } from 'lucide-react';
-import { achievements, experience, profile, projects, skills } from '../../content/profile';
+import { achievements, experienceHistory, profile, projects, skills } from '../../content/profile';
 
 interface Command {
   input: string;
@@ -119,7 +119,7 @@ export const useTerminal = () => {
         case 'experience':
           output = (
             <div className="flex flex-col space-y-6 border-l-2 border-gray-600 pl-4">
-              <div className="relative">
+              {experienceHistory.map(experience => <div className="relative" key={experience.organization}>
                   <div className="absolute -left-[21px] top-1 w-3 h-3 bg-gray-600 rounded-full border-2 border-[#300A24]"></div>
                   <div className="flex flex-col">
                     <span className="text-[#E95420] font-bold text-lg">{experience.role}</span>
@@ -127,7 +127,7 @@ export const useTerminal = () => {
                     <span className="text-gray-500 text-xs italic mb-1">{experience.period}</span>
                     {experience.bullets.map((bullet) => <p key={bullet} className="text-gray-300 text-sm">– {bullet}</p>)}
                   </div>
-              </div>
+              </div>)}
             </div>
           );
           break;

@@ -11,7 +11,7 @@ import {
   MapPin,
   Sparkles,
 } from 'lucide-react';
-import { achievements, experience, profile, projects } from '../../content/profile';
+import { achievements, experience, experienceHistory, profile, projects } from '../../content/profile';
 
 const buildTimeline = [
   {
@@ -147,7 +147,7 @@ export const RecruiterApp: React.FC = () => {
             </div>
             <BriefcaseBusiness size={20} aria-hidden="true" />
           </div>
-          <article className="recruiter-app-experience-card">
+          {experienceHistory.map(experience => <article className="recruiter-app-experience-card" key={experience.organization}>
             <div className="recruiter-app-experience-heading">
               <div>
                 <h3>{experience.role}</h3>
@@ -160,7 +160,7 @@ export const RecruiterApp: React.FC = () => {
                 <li key={bullet}>{bullet}</li>
               ))}
             </ul>
-          </article>
+          </article>)}
         </div>
 
         <div className="recruiter-app-panel">

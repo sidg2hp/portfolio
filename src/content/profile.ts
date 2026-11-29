@@ -1,19 +1,21 @@
+import { caseStudies, experiences } from './showcase';
+
 export const profile = {
   name: 'Siddhartha Goswami',
-  role: 'AI Engineering Intern · AI / ML Builder',
+  role: 'AI Engineer · Mathematics & Computing at IIT Roorkee',
   education: 'BS-MS Mathematics and Computing · IIT Roorkee · Aug 2023 – May 2028',
   location: 'Roorkee, India',
   email: 'sidgos010304@gmail.com',
   phone: '+91-8004927995',
   github: 'https://github.com/sidg2hp',
   linkedin: 'https://www.linkedin.com/in/siddhartha-goswami-1a83681b2/',
-  portfolio: 'https://portfolio-74zz.onrender.com/',
+  portfolio: 'https://sidg.dev/',
   intro:
-    'Mathematics & Computing undergraduate at IIT Roorkee focused on Generative AI, Agentic Systems, RAG, and Machine Learning. Experienced in building end-to-end AI products across enterprise search and intelligent automation.',
+    'Mathematics & Computing undergraduate at IIT Roorkee building AI systems, evaluating agent behavior, and exploring scientific machine learning. Experience spans recommendation reliability, hybrid retrieval, backend engineering, and numerical methods.',
   focus: ['Generative AI', 'Agentic Systems', 'RAG', 'Machine Learning'],
 };
 
-export const projects = [
+const legacyProjects = [
   {
     number: '01',
     title: 'Enterprise Knowledge Assistant',
@@ -58,7 +60,7 @@ export const projects = [
       'Evaluated RMSE, MAE, MAP@10, NDCG@10, Hit Rate, Coverage, and Diversity, achieving 99.96% user coverage.',
     ],
     stack: ['Python', 'FastAPI', 'React', 'SVD', 'KNN', 'scikit-learn'],
-    link: 'https://github.com/sidg2hp',
+    link: 'https://github.com/sidg2hp/FlixPulse',
     category: 'ml',
     accent: 'blue',
   },
@@ -67,14 +69,14 @@ export const projects = [
     title: 'Hybrid DGM–Monte Carlo Option Pricing',
     type: 'Scientific ML · quantitative finance',
     description:
-      'A research-grade Deep Galerkin Method solver for multi-asset European option pricing under Black–Scholes, paired with a Monte Carlo control-variate method.',
+      'A corrected, cost-aware neural–Monte Carlo pricing research artifact with independent pilot fitting, predictable martingale controls, and classical baselines.',
     highlights: [
-      'Solves the multi-dimensional Black–Scholes PDE with a DGM network, hard terminal constraints, automatic differentiation, and exact/Hutchinson Hessian traces.',
-      'Validated at 0.11% relative L² error for 1D Black–Scholes and 0.61% for a 2D geometric basket in the repository experiments.',
-      'Hybrid DGM–MC reports >99.999% variance reduction for dimensions up to 10; pure DGM becomes unstable in some deep-OTM, high-dimensional cases, which the repo documents honestly.',
+      'Uses a DGM pricing surrogate with a predictable stochastic-integral control; coefficients are fitted on an independent pilot.',
+      'The corrected CPU study executed 18 fresh models at dimensions 1, 5, and 10 and 1,872 pricing estimates.',
+      'Central-scenario standard error fell roughly 4.5–5.4× versus plain MC; cheaper geometric controls remain faster. This is a screening study, not a state-of-the-art claim.',
     ],
     stack: ['Python', 'PyTorch', 'DGM', 'PDEs', 'Monte Carlo', 'Automatic Differentiation'],
-    link: 'https://github.com/sidg2hp/option-pricing-DGM',
+    link: 'https://github.com/sidg2hp/dgm-mc',
     category: 'ml',
     accent: 'violet',
   },
@@ -128,8 +130,28 @@ export const projects = [
   },
 ];
 
+export const projects = [
+  ...caseStudies.filter(project => ['agentguard', 'boundary', 'docqa'].includes(project.id)).map(project => ({
+    number: project.id,
+    title: project.title,
+    type: project.subtitle,
+    description: project.description,
+    highlights: [project.approach, project.evidence, project.limitation],
+    stack: project.stack,
+    link: project.repo,
+    category: project.category === 'Agents & retrieval' ? 'genai' : 'ml',
+    accent: 'lime',
+  })),
+  ...legacyProjects.filter(project => project.title !== 'Kairon: Deep Research Dual-Agent System'),
+];
+
+export const experienceHistory = experiences.map(item => ({
+  role: item.role, organization: item.company, period: item.period,
+  bullets: [item.text],
+}));
+
 export const skills = {
-  'Languages': ['Python', 'C++', 'SQL', 'JavaScript / TypeScript'],
+  'Languages': ['Python', 'C', 'C++', 'SQL', 'JavaScript / TypeScript', 'Bash'],
   'GenAI / LLM': ['LLMs', 'RAG', 'GraphRAG', 'LangChain', 'LangGraph', 'FAISS', 'BM25', 'Neo4j', 'Ollama', 'Tavily', 'Prompt Engineering', 'Agentic AI', 'LLM Evaluation'],
   'Data Science / ML': ['Pandas', 'NumPy', 'scikit-learn', 'XGBoost', 'PyTorch', 'CNNs', 'RNNs / LSTMs', 'Transformers', 'Transfer Learning', 'Model Evaluation'],
   'Backend / Infrastructure': ['FastAPI', 'Django', 'REST APIs', 'PostgreSQL', 'Docker', 'Git', 'AWS (S3, Rekognition)', 'Linux / WSL'],
@@ -138,13 +160,13 @@ export const skills = {
 
 export const achievements = [
   ['3× Winner', 'Hackathons · won three hackathons for developing innovative technology solutions'],
-  ['AIR 1489', 'JEE Advanced 2023 · top 0.05% among ~180k candidates'],
+  ['AIR 1489', 'JEE Advanced 2023'],
   ['AIR 841', 'KVPY SA 2020 · National Science Fellowship (DST, Government of India)'],
   ['Expert · 1607', 'Codeforces · sisyphus_7 · data structures, graph algorithms, and number theory'],
 ];
 
 export const experience = {
-  role: 'AI Engineering Intern',
+  role: 'Software Engineering Intern',
   organization: 'Hiring Bazaar AI',
   period: 'Apr 2026 – Jun 2026',
   bullets: [

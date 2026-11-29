@@ -1,16 +1,20 @@
 # Siddhartha Goswami · Portfolio
 
-A recruiter-friendly Ubuntu portfolio desktop for Siddhartha Goswami, an AI/ML engineer and Mathematics & Computing undergraduate at IIT Roorkee. The Ubuntu workspace is the first-load experience: About and Resume are immediately available, while Terminal, System Monitor, and Snake add personality without hiding the work.
+A presentation-first portfolio for Siddhartha Goswami, a Mathematics & Computing student at IIT Roorkee working across AI engineering, evaluation, scientific ML, and systems. The public homepage presents the work directly. The original Ubuntu workspace is preserved at `/#desktop` and loaded only when opened.
 
 ## What is included
 
-- Ubuntu-inspired desktop opens immediately with the About app already visible.
-- Resume-led project stories for Enterprise Knowledge Assistant, Video Blog App, and FlixPulse.
-- Exact attached resume PDF served locally as `public/Siddhartha_Goswami_Resume.pdf`.
+- Cursor-responsive mathematical canvas with pause, reduced-motion support, and offscreen/background suspension.
+- Six visual case studies: AgentGuard, Agent Boundary Bench, Knowwise, corrected DGM–MC research, multilingual DocQA, and NetSentinel. Each explains the problem, implementation, evidence, and limitations.
+- Project discipline filters, an additional-work archive, and a searchable command menu (`Ctrl/Cmd + K`).
+- Whollar, Hiring Bazaar AI, and IIT Roorkee research experience in an expandable timeline.
+- An illustrative local agent trace with trusted-request and embedded-instruction scenarios. It does not run a model or claim a live benchmark result.
+- Three supplied resume variants in `public/resumes/`. The software version is also the default `/api/resume` PDF.
+- Responsive layouts, native focus-contained dialogs, keyboard navigation, skip link, copy-email feedback, share-card metadata, favicon, robots.txt, and sitemap.
 - About, Resume, Terminal, System Monitor, and Snake apps are available from the dock.
 - Recruiter Brief and Projects are first-class apps with a searchable Activities launcher (`Ctrl/Cmd + K`).
 - Projects can be filtered by GenAI/RAG or ML/Product, switched between Recruiter and Technical views, expanded, and explored through architecture flows.
-- The project catalog includes GitHub-reviewed work beyond the resume shortlist: DGM–Monte Carlo option pricing, Kairon dual-agent research, NetSentinel proxy systems, and multimodal satellite valuation, with limitations stated instead of inflated claims.
+- The desktop catalog shares updated project and experience content with the Express APIs. DGM–MC uses the corrected study rather than superseded variance-reduction claims.
 - Recruiter Brief provides a concise hiring view with availability, direct actions, project proof, experience, achievements, and a build timeline.
 - The About app is a scrollable mini-portfolio with sticky section navigation and expandable project case studies.
 - The System Monitor is a truthful portfolio evidence dashboard rather than fictional CPU/network telemetry.
@@ -44,7 +48,9 @@ The public portfolio works without environment variables. Set `JWT_SECRET` in `.
 npm run dev
 ```
 
-Open <http://localhost:3000>. The Ubuntu desktop is the first screen; click About or Resume in the dock to begin. The same command is available as `make dev`. If port 3000 is already in use, the server automatically selects the next available port and prints the URL.
+Open <http://localhost:3000>. The public portfolio is the first screen; use the desktop-mode link near the footer to explore Ubuntu mode. The same command is available as `make dev`. If port 3000 is already in use, the server automatically selects the next available port and prints the URL.
+
+Use the pinned Node 24 runtime. If `better-sqlite3` reports a native module version mismatch, switch to Node 24.21.0 and run `npm ci`; the module must be installed with the runtime that starts Express. A frontend-only preview is available with `npx vite --host 127.0.0.1` (the optional desktop API features require Express).
 
 To choose a port explicitly:
 
@@ -109,7 +115,13 @@ make docker-run
 
 ## Content source
 
-The canonical public profile content lives in `src/content/profile.ts`. Update that file when resume details change so the desktop About app stays aligned. The attached resume is kept unchanged as `public/Siddhartha_Goswami_Resume.pdf`; `/api/resume` serves that same file and `/api/resume?download=1` downloads it.
+`src/content/showcase.ts` contains the six public case studies, additional-work archive, and experience history. `src/content/profile.ts` contains identity, skills, achievements, and the desktop catalog; it derives recent projects and experience from the showcase. Express serves the same content. Update these sources when your work changes.
+
+The three supplied PDFs are copied without content edits to `public/resumes/`. The software resume is also copied to `public/Siddhartha_Goswami_Resume.pdf`; `/api/resume` serves it and `/api/resume?download=1` downloads it.
+
+The redesign was grounded in the supplied resumes and public repositories reviewed on 29 November 2026. The latest DGM–MC repository supersedes older numerical claims; the DocQA project is presented as a research harness with a pending confirmatory run. Repository URLs are attached to every case study for inspection. The project visuals are code-drawn editorial illustrations, not screenshots of live services.
+
+`src/studio.css` scopes the public visual system apart from the Ubuntu styles. `MathematicalField.tsx` draws the hero without a 3D dependency. To regenerate the share image on Windows, run `powershell -File scripts/generate-share-card.ps1`. Keep the existing Render deployment commands above; this redesign needs no new environment variables or services.
 
 ## Links
 

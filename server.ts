@@ -1,4 +1,5 @@
 import express from 'express';
+import { projects, skills, experienceHistory, achievements } from './src/content/profile';
 import { createServer as createViteServer } from 'vite';
 import Database from 'better-sqlite3';
 import path from 'path';
@@ -57,89 +58,22 @@ db.exec(`
 `);
 
 // --- Data ---
-const PROJECTS = [
-  {
-    id: 1,
-    name: "enterprise-knowledge-assistant",
-    title: "Enterprise Knowledge Assistant",
-    description: "Built an agentic, evidence-first enterprise GraphRAG platform for TXT and Markdown documents with six-domain LangGraph routing, BM25-first retrieval, citation-linked entity/relation traversal, optional FAISS/vector and Ollama adapters, Neo4j projection, stable citations, deterministic evaluation metrics, request-safe observability, and explicit abstention.",
-    tech: ["Python", "FastAPI", "LangGraph", "BM25", "FAISS", "Neo4j", "Ollama", "Next.js", "Docker", "pytest"],
-    link: "https://github.com/sidg2hp/enterprise-knowledge"
-  },
-  {
-    id: 2,
-    name: "video-blog-app",
-    title: "Video Blog App",
-    description: "Built a full-stack AI platform automating YouTube ingestion and audio extraction to transcription and long-form article generation. Added transcript RAG for Q&A, semantic search, summarization, quizzes, and interactive mind maps grounded in source video content.",
-    tech: ["Django", "AssemblyAI", "Ollama", "FFmpeg", "yt-dlp", "RAG"],
-    link: "https://github.com/sidg2hp"
-  },
-  {
-    id: 3,
-    name: "flixpulse",
-    title: "FlixPulse: Personalized Recommendation Engine",
-    description: "Developed a recommendation system over 5.7M+ ratings from 21K+ users and 1.2K+ movies using SVD matrix factorization and item-based collaborative filtering. Built cached, explainable recommendations with cold-start fallbacks; achieved MAP@10 = 0.743, NDCG@10 = 0.834, and 99.96% user coverage.",
-    tech: ["Python", "FastAPI", "React", "SVD", "KNN", "scikit-learn"],
-    link: "https://github.com/sidg2hp"
-  },
-  {
-    id: 4,
-    name: "option-pricing-DGM",
-    title: "Hybrid DGM–Monte Carlo Option Pricing",
-    description: "Deep Galerkin Method solver for multi-asset European option pricing under Black–Scholes, paired with a Monte Carlo control-variate method. The repository reports 0.11% 1D error, 0.61% 2D error, and >99.999% variance reduction in tested settings, while documenting high-dimensional pure-DGM limitations.",
-    tech: ["Python", "PyTorch", "DGM", "PDEs", "Monte Carlo", "Automatic Differentiation"],
-    link: "https://github.com/sidg2hp/option-pricing-DGM"
-  },
-  {
-    id: 5,
-    name: "Deep-Research-Dual-Agent-System",
-    title: "Kairon: Deep Research Dual-Agent System",
-    description: "Focused agentic prototype separating web research through Tavily from answer drafting with a retriever-backed LangChain workflow and local Ollama generation.",
-    tech: ["Python", "LangChain", "Tavily", "Ollama", "FAISS", "Streamlit"],
-    link: "https://github.com/sidg2hp/Deep-Research-Dual-Agent-System"
-  },
-  {
-    id: 6,
-    name: "NetSentineL",
-    title: "NetSentinel: Concurrent HTTP/HTTPS Proxy",
-    description: "C-based TCP forward proxy using POSIX sockets and pthreads, with HTTP parsing, HTTPS CONNECT tunneling, configurable domain blocking, activity logging, Makefile, and shell tests.",
-    tech: ["C", "POSIX Sockets", "pthreads", "HTTP", "HTTPS CONNECT", "Make"],
-    link: "https://github.com/sidg2hp/NetSentineL"
-  },
-  {
-    id: 7,
-    name: "MULTIMODAL-SAT-IMG",
-    title: "Multimodal Property Valuation",
-    description: "Research comparison fusing structured housing attributes with ResNet18 satellite-image embeddings. The README reports fusion R² ≈ 0.822 versus 0.8964 for a tabular baseline, making the limitation part of the result.",
-    tech: ["Python", "PyTorch", "ResNet18", "scikit-learn", "Pandas", "Satellite Imagery"],
-    link: "https://github.com/sidg2hp/MULTIMODAL-SAT-IMG"
-  },
-];
-
+const PROJECTS = projects.map((project, index) => ({
+  id: index + 1, name: project.link.split('/').pop(), title: project.title,
+  description: project.description, tech: project.stack, link: project.link,
+}));
 const SKILLS = {
-  languages: ["Python", "C++", "SQL", "JavaScript/TypeScript"],
-  generative_ai: ["LLMs", "RAG", "GraphRAG", "LangChain", "LangGraph", "FAISS", "BM25", "Neo4j", "Ollama", "Tavily", "Prompt Engineering", "Agentic AI", "LLM Evaluation"],
-  machine_learning: ["Pandas", "NumPy", "Scikit-learn", "XGBoost", "PyTorch", "CNNs", "RNNs/LSTMs", "Transformers", "Transfer Learning", "Model Evaluation"],
-  development: ["FastAPI", "Django", "REST APIs", "PostgreSQL", "Docker", "Git", "AWS (S3, Rekognition)", "Linux/WSL"],
-  math: ["Probability", "Statistics", "Linear Algebra", "Optimization", "Stochastic Processes"]
+  languages: skills.Languages,
+  generative_ai: skills['GenAI / LLM'],
+  machine_learning: skills['Data Science / ML'],
+  development: skills['Backend / Infrastructure'],
+  math: skills.Math,
 };
-
-const EXPERIENCE = [
-  {
-    id: 1,
-    role: "AI Engineering Intern",
-    organization: "Hiring Bazaar AI",
-    period: "Apr 2026 – Jun 2026",
-    description: "Built an end-to-end resume parsing and hybrid retrieval pipeline, combining BM25 lexical search with dense vector retrieval for automated candidate screening over unstructured resumes. Owned architecture, implementation, and deployment as the sole engineer, collaborating directly with the founding team to integrate it into the production hiring workflow."
-  }
-];
-
-const ACHIEVEMENTS = [
-  { title: "3x Hackathon Winner", description: "Won three hackathons for developing innovative technology solutions." },
-  { title: "AIR 1489", description: "JEE Advanced 2023, top 0.05% among ~180k candidates nationwide." },
-  { title: "AIR 841", description: "KVPY SA 2020, National Science Fellowship (DST, Government of India)." },
-  { title: "Codeforces Expert", description: "sisyphus_7, maximum rating 1607; solved problems across data structures, graph algorithms, and number theory." },
-];
+const EXPERIENCE = experienceHistory.map((item, index) => ({
+  id: index + 1, role: item.role, organization: item.organization,
+  period: item.period, description: item.bullets.join(' '),
+}));
+const ACHIEVEMENTS = achievements.map(([title, description]) => ({ title, description }));
 
 const CONTACT = {
   phone: "+91-8004927995",

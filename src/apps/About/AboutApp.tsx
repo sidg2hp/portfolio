@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Download, Github, GraduationCap, Linkedin, Mail, MapPin, Sparkles } from 'lucide-react';
 import { motion } from 'motion/react';
-import { achievements, experience, profile, projects, skills } from '../../content/profile';
+import { achievements, experienceHistory, profile, projects, skills } from '../../content/profile';
 import { useStore } from '../../store/useStore';
 
 const sections = [
@@ -96,11 +96,12 @@ export const AboutApp: React.FC = () => {
       </section>
 
       <section className="about-section-block" id="about-experience">
-        <div className="about-section-heading"><p className="about-kicker">EXPERIENCE / 02</p><span>{experience.period}</span></div>
-        <article className="about-experience-card">
+        <div className="about-section-heading"><p className="about-kicker">EXPERIENCE / 02</p><span>Research & engineering · 2026</span></div>
+        {experienceHistory.map(experience => <article className="about-experience-card" key={experience.organization}>
           <div><p>{experience.role}</p><h2>{experience.organization}</h2></div>
+          <p>{experience.period}</p>
           <ul>{experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-        </article>
+        </article>)}
       </section>
 
       <section className="about-section-block" id="about-projects">

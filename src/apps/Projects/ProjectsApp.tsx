@@ -50,6 +50,9 @@ const filterOptions: Array<{ id: ProjectFilter; label: string }> = [
 ];
 
 const projectCategories: Record<string, Exclude<ProjectFilter, 'all'>> = {
+  AgentGuard: 'genai',
+  'Agent Boundary Bench': 'systems',
+  'Where does DocQA break?': 'ml',
   'Enterprise Knowledge Assistant': 'genai',
   'Video Blog App': 'genai',
   FlixPulse: 'ml',
@@ -69,9 +72,9 @@ const projectMetrics: Record<string, ProjectMetric[]> = {
     { value: '99.96%', label: 'user coverage' },
   ],
   'Hybrid DGM–Monte Carlo Option Pricing': [
-    { value: '0.11%', label: '1D rel. L² error' },
-    { value: '0.61%', label: '2D rel. L² error' },
-    { value: '>99.999%', label: 'variance reduction' },
+    { value: '18', label: 'fresh models' },
+    { value: '1,872', label: 'pricing estimates' },
+    { value: '4.5–5.4×', label: 'central-scenario SE reduction vs MC' },
   ],
 };
 
@@ -270,7 +273,7 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({
                     {view === 'recruiter' ? (
                       <div className="projects-app-recruiter-detail">
                         <p className="projects-app-detail-label">WHY IT MATTERS</p>
-                        <p className="projects-app-recruiter-summary">{recruiterSummaries[project.title]}</p>
+                        <p className="projects-app-recruiter-summary">{recruiterSummaries[project.title] ?? project.description}</p>
                         <p className="projects-app-detail-note">
                           Built as an end-to-end system with a clear path from source data to a usable product.
                         </p>
