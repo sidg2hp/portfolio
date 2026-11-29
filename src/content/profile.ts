@@ -131,7 +131,7 @@ const legacyProjects = [
 ];
 
 export const projects = [
-  ...caseStudies.filter(project => ['agentguard', 'boundary', 'docqa'].includes(project.id)).map(project => ({
+  ...caseStudies.filter(project => ['agentguard', 'boundary', 'docqa', 'echomind'].includes(project.id)).map(project => ({
     number: project.id,
     title: project.title,
     type: project.subtitle,

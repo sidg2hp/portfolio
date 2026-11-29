@@ -15,6 +15,35 @@ export function ProjectVisual({ project }: { project: CaseStudy }) {
       aria-hidden="true"
     >
       <div className="s-visual-grid" />
+      {project.visual === "audio" && (
+        <div className="r-audio-poster">
+          <div>
+            {Array.from({ length: 36 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  height: `${15 + Math.abs(Math.sin(i * 1.7)) * 75}px`,
+                  animationDelay: `${i * 0.05}s`,
+                }}
+              />
+            ))}
+          </div>
+          <strong>MFCC → CNN → BiLSTM</strong>
+          <span>Illustrative feature signal · not live audio</span>
+        </div>
+      )}
+      {project.visual === "recommendation" && (
+        <div className="r-recommendation-art">
+          <div>
+            {Array.from({ length: 40 }, (_, i) => (
+              <i key={i} style={{ opacity: 0.15 + ((i * 13) % 19) / 25 }} />
+            ))}
+          </div>
+          <span>USERS × ITEMS</span>
+          <strong>Find the latent connection.</strong>
+          <small>Illustrative interaction matrix</small>
+        </div>
+      )}
       {project.visual === "guard" && (
         <div className="s-console">
           <div className="s-console-bar">

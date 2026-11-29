@@ -67,7 +67,7 @@ export const Desktop: React.FC = () => {
         <h1>
           A workspace.
           <br />
-          <strong>Not a static résumé.</strong>
+          <strong>Built to be explored.</strong>
         </h1>
         <p>{profile.name} · AI / ML / Development / Systems</p>
         <div className="desktop-welcome-actions">

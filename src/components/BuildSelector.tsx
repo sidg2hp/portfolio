@@ -21,12 +21,12 @@ const tracks = [
     nodes: ["Source", "Retrieve", "Validate", "Evaluate"],
   },
   {
-    id: "dgm",
+    id: "echomind",
     label: "Machine learning",
     icon: FlaskConical,
-    command: "model.train --check-baselines",
-    outcome: "Train the model. Measure the tradeoffs.",
-    nodes: ["Data", "Model", "Baseline", "Experiment"],
+    command: "audio.predict --show-class-scores",
+    outcome: "Audio features. Sequence modeling. A working interface.",
+    nodes: ["Audio", "MFCC", "CNN–BiLSTM", "Inference"],
   },
   {
     id: "netsentinel",
@@ -114,9 +114,25 @@ export function BuildSelector({
                       stiffness: 200,
                     }}
                   >
-                    {index === 0 ? (
+                    {project.id === "agentguard" ? (
                       <Github size={20} />
-                    ) : index === 1 ? (
+                    ) : project.id === "echomind" ? (
+                      <div className="r-audio-poster">
+                        <div>
+                          {Array.from({ length: 26 }, (_, i) => (
+                            <i
+                              key={i}
+                              style={{
+                                height: `${18 + Math.abs(Math.sin(i * 1.7)) * 65}px`,
+                                animationDelay: `${i * 0.05}s`,
+                              }}
+                            />
+                          ))}
+                        </div>
+                        <strong>VOICE → FEATURES → MODEL</strong>
+                        <span>CNN × BiLSTM / 8 emotion classes</span>
+                      </div>
+                    ) : project.id === "knowwise" ? (
                       <Cpu size={20} />
                     ) : index === 2 ? (
                       <Layers3 size={20} />
@@ -154,7 +170,7 @@ export function FeaturedBuilds({
 }: {
   onSelect: (p: CaseStudy) => void;
 }) {
-  const selected = ["agentguard", "knowwise", "netsentinel"].map(
+  const selected = ["agentguard", "echomind", "knowwise", "netsentinel"].map(
     (id) => caseStudies.find((p) => p.id === id)!,
   );
   return (
@@ -177,7 +193,7 @@ export function FeaturedBuilds({
           <p>
             A little AI. A lot of engineering.
             <br />
-            Three entry points into how I work.
+            Four entry points into how I work.
           </p>
         </div>
         <div className="r-featured-grid">
@@ -195,6 +211,7 @@ export function FeaturedBuilds({
                   {
                     [
                       "AGENT ENGINEERING",
+                      "MACHINE LEARNING",
                       "FULL-STACK + RETRIEVAL",
                       "LOW-LEVEL SYSTEMS",
                     ][index]
@@ -203,7 +220,7 @@ export function FeaturedBuilds({
                 <span>{project.year}</span>
               </div>
               <div className="r-featured-art" aria-hidden="true">
-                {index === 0 ? (
+                {project.id === "agentguard" ? (
                   <>
                     <div className="r-pixel-robot">
                       <i />
@@ -212,7 +229,23 @@ export function FeaturedBuilds({
                     </div>
                     <span className="r-art-tag">EVIDENCE CHECKED.</span>
                   </>
-                ) : index === 1 ? (
+                ) : project.id === "echomind" ? (
+                  <div className="r-audio-poster">
+                    <div>
+                      {Array.from({ length: 26 }, (_, i) => (
+                        <i
+                          key={i}
+                          style={{
+                            height: `${18 + Math.abs(Math.sin(i * 1.7)) * 65}px`,
+                            animationDelay: `${i * 0.05}s`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <strong>VOICE → FEATURES → MODEL</strong>
+                    <span>CNN × BiLSTM / 8 emotion classes</span>
+                  </div>
+                ) : project.id === "knowwise" ? (
                   <>
                     <div className="r-layer r-layer-a">API</div>
                     <div className="r-layer r-layer-b">RETRIEVAL</div>

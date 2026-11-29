@@ -53,6 +53,7 @@ const filterOptions: Array<{ id: ProjectFilter; label: string }> = [
 
 const projectCategories: Record<string, Exclude<ProjectFilter, "all">> = {
   AgentGuard: "genai",
+  EchoMind: "ml",
   "Agent Boundary Bench": "systems",
   "Where does DocQA break?": "ml",
   "Enterprise Knowledge Assistant": "genai",

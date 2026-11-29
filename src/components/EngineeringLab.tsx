@@ -199,9 +199,9 @@ export function EngineeringLab({
               <p>
                 BM25 rewards exact query-term matches, adjusts for document
                 length, and gives rare words more weight (k₁ = 1.2, b = 0.75).
-                The corpus is the six project case studies. Scores are relative
-                ranking signals, not probabilities or semantic understanding. No
-                LLM is involved.
+                The corpus is the {caseStudies.length} project case studies.
+                Scores are relative ranking signals, not probabilities or
+                semantic understanding. No LLM is involved.
               </p>
             </details>
           </div>

@@ -1,14 +1,16 @@
 # Siddhartha Goswami · Portfolio
 
-A presentation-first portfolio for Siddhartha Goswami, a Mathematics & Computing student at IIT Roorkee working across AI engineering, evaluation, scientific ML, and systems. The public homepage presents the work directly. The original Ubuntu workspace is preserved at `/#desktop` and loaded only when opened.
+A presentation-first portfolio for Siddhartha Goswami, a Mathematics & Computing student at IIT Roorkee working across AI engineering, evaluation, scientific ML, and systems. The public homepage presents the work directly with four featured builds, a complete project archive, working engineering experiments, field notes, experience, and a recruiter speedrun. The original Ubuntu workspace is preserved at `/#desktop` and loaded only when opened.
 
 ## What is included
 
-- Cursor-responsive mathematical canvas with pause, reduced-motion support, and offscreen/background suspension.
-- Six visual case studies: AgentGuard, Agent Boundary Bench, Knowwise, corrected DGM–MC research, multilingual DocQA, and NetSentinel. Each explains the problem, implementation, evidence, and limitations.
+- AI / ML / development / systems build selector; Arcade, Blueprint, and Noir art modes; poster-style featured builds; a pause control for decorative motion.
+- Four featured builds followed by eight visual case studies, including EchoMind, FlixPulse, AgentGuard, Agent Boundary Bench, Knowwise, corrected DGM–MC research, multilingual DocQA, and NetSentinel. Each explains the problem, implementation, evidence, and limitations.
 - Project discipline filters, an additional-work archive, and a searchable command menu (`Ctrl/Cmd + K`).
 - Whollar, Hiring Bazaar AI, and IIT Roorkee research experience in an expandable timeline.
-- An illustrative local agent trace with trusted-request and embedded-instruction scenarios. It does not run a model or claim a live benchmark result.
+- A working BM25 project-evidence retriever and exact gradient-descent experiment, shared between the public page and Ubuntu mode. Source and assumptions are inspectable; no external model or API key is required. Six numerical/retrieval regression tests run as part of `npm test`.
+- A recruiter speedrun dialog summarizes experience and opens relevant project evidence or resume variants.
+- Ubuntu mode adds wallpaper presets, direct project launches, project search, an Engineering Lab app, a resume library, and viewport-constrained draggable windows. Terminal supports `find`, `lab`, and `portfolio`.
 - Three supplied resume variants in `public/resumes/`. The software version is also the default `/api/resume` PDF.
 - Responsive layouts, native focus-contained dialogs, keyboard navigation, skip link, copy-email feedback, share-card metadata, favicon, robots.txt, and sitemap.
 - About, Resume, Terminal, System Monitor, and Snake apps are available from the dock.
@@ -115,16 +117,20 @@ make docker-run
 
 ## Content source
 
-`src/content/showcase.ts` contains the six public case studies, additional-work archive, and experience history. `src/content/profile.ts` contains identity, skills, achievements, and the desktop catalog; it derives recent projects and experience from the showcase. Express serves the same content. Update these sources when your work changes.
+`src/content/showcase.ts` contains the eight public case studies, additional-work archive, and experience history. `src/content/profile.ts` contains identity, skills, achievements, and the desktop catalog; it derives recent projects and experience from the showcase. Express serves the same content. Update these sources when your work changes.
 
 The three supplied PDFs are copied without content edits to `public/resumes/`. The software resume is also copied to `public/Siddhartha_Goswami_Resume.pdf`; `/api/resume` serves it and `/api/resume?download=1` downloads it.
 
 The redesign was grounded in the supplied resumes and public repositories reviewed on 29 November 2026. The latest DGM–MC repository supersedes older numerical claims; the DocQA project is presented as a research harness with a pending confirmatory run. Repository URLs are attached to every case study for inspection. The project visuals are code-drawn editorial illustrations, not screenshots of live services.
 
-`src/studio.css` scopes the public visual system apart from the Ubuntu styles. `MathematicalField.tsx` draws the hero without a 3D dependency. To regenerate the share image on Windows, run `powershell -File scripts/generate-share-card.ps1`. Keep the existing Render deployment commands above; this redesign needs no new environment variables or services.
+`src/studio.css` scopes the public visual system apart from the Ubuntu styles. `BuildSelector.tsx` owns the interactive hero, featured project posters, and engineering field notes. `EngineeringLab.tsx` uses the pure calculations in `src/lib/experiments.ts`; their regression tests are in `experiments.test.ts`. `creative.css` defines the three art directions. `desktop-upgrades.css` defines the refreshed workspace. To regenerate the share image on Windows, run `powershell -File scripts/generate-share-card.ps1`. Keep the existing Render deployment commands above; this redesign needs no new environment variables or services.
 
 ## Links
 
 - GitHub: <https://github.com/sidg2hp>
 - LinkedIn: <https://www.linkedin.com/in/siddhartha-goswami-1a83681b2/>
 - Email: <mailto:sidgos010304@gmail.com>
+
+## Release verification
+
+After building and starting the production server, run `node scripts/smoke.mjs http://localhost:4180`. After the existing Render auto-deploy finishes, run `node scripts/smoke.mjs https://sidg.dev`. The read-only checks cover the release marker, actual JS/CSS assets, current project and experience APIs, all resume variants, and sharing assets.

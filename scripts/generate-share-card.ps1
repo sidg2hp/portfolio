@@ -1,34 +1,34 @@
-# Rebuild the code-drawn share card on Windows: powershell -File scripts/generate-share-card.ps1
+# Rebuild the code-drawn share card on Windows.
 Add-Type -AssemblyName System.Drawing
 $bitmap = New-Object System.Drawing.Bitmap 1200,630
 $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
 $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
-$graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#111210'))
-$white = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#f3f2e9'))
-$orange = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#ff794f'))
-$muted = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#a5a69a'))
-$pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(100,255,121,79)),1
-for ($j=0; $j -lt 38; $j++) {
-  $previous = $null
-  for ($i=0; $i -le 70; $i++) {
-    $a=$i/70*2*[Math]::PI; $b=$j/38*2*[Math]::PI
-    $x=(1+.37*[Math]::Cos($b))*[Math]::Cos($a)
-    $y=(1+.37*[Math]::Cos($b))*[Math]::Sin($a)
-    $z=.37*[Math]::Sin($b)
-    $point = New-Object System.Drawing.PointF (955+150*$x),(315+150*($y*.65-$z*.76))
-    if ($null -ne $previous) {$graphics.DrawLine($pen,$previous,$point)}
-    $previous=$point
-  }
-}
+$graphics.Clear([System.Drawing.ColorTranslator]::FromHtml('#15121e'))
+$white = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#f5f0ff'))
+$accent = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#d6ff75'))
+$purple = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#b399ff'))
+$muted = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#b7b0c8'))
+$panel = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#211c30'))
+$pen = New-Object System.Drawing.Pen ([System.Drawing.ColorTranslator]::FromHtml('#b399ff')),2
 $mono = New-Object System.Drawing.Font 'Consolas',13
-$heading = New-Object System.Drawing.Font 'Segoe UI',62,([System.Drawing.FontStyle]::Regular)
-$serif = New-Object System.Drawing.Font 'Georgia',63,([System.Drawing.FontStyle]::Italic)
-$body = New-Object System.Drawing.Font 'Segoe UI',19
-$graphics.DrawString('SIDDHARTHA GOSWAMI / SIDG.DEV',$mono,$orange,55,48)
-$graphics.DrawString('Intelligence,',$heading,$white,48,155)
-$graphics.DrawString('with intention.',$serif,$orange,48,252)
-$graphics.DrawString('AI engineering. Scientific ML. Systems thinking.',$body,$muted,55,425)
-$graphics.DrawString('MATHEMATICS & COMPUTING / IIT ROORKEE',$mono,$muted,55,555)
+$heading = New-Object System.Drawing.Font 'Segoe UI',52,([System.Drawing.FontStyle]::Bold)
+$serif = New-Object System.Drawing.Font 'Georgia',30,([System.Drawing.FontStyle]::Italic)
+$body = New-Object System.Drawing.Font 'Segoe UI',18
+$graphics.DrawString('SIDDHARTHA GOSWAMI / SIDG.DEV',$mono,$accent,55,48)
+$graphics.DrawString('I make AI work.',$heading,$white,48,158)
+$graphics.DrawString('And software that goes further.',$serif,$purple,55,265)
+$graphics.DrawString('Agents / ML / Full-stack / Systems',$body,$muted,55,395)
+$graphics.DrawString('IIT ROORKEE / ENGINEER & BUILDER',$mono,$muted,55,555)
+$graphics.FillRectangle($purple,789,156,356,356)
+$graphics.FillRectangle($panel,780,147,356,356)
+$graphics.DrawRectangle($pen,780,147,356,356)
+$graphics.DrawString('SELECTED BUILDS',$mono,$accent,805,170)
+$labels=@('AgentGuard','EchoMind','Knowwise','NetSentinel')
+for($i=0;$i -lt $labels.Length;$i++) {
+ $rowTop=225+$i*60
+ $graphics.DrawString('+',$mono,$accent,807,$rowTop)
+ $graphics.DrawString($labels[$i],$body,$white,839,($rowTop-4))
+}
 $bitmap.Save((Join-Path $PSScriptRoot '../public/social-preview.png'),[System.Drawing.Imaging.ImageFormat]::Png)
-$graphics.Dispose(); $bitmap.Dispose(); $white.Dispose(); $orange.Dispose(); $muted.Dispose(); $pen.Dispose(); $mono.Dispose(); $heading.Dispose(); $serif.Dispose(); $body.Dispose()
+$graphics.Dispose(); $bitmap.Dispose(); $white.Dispose(); $accent.Dispose(); $purple.Dispose(); $muted.Dispose(); $panel.Dispose(); $pen.Dispose(); $mono.Dispose(); $heading.Dispose(); $serif.Dispose(); $body.Dispose()

@@ -2,7 +2,7 @@ export interface CaseStudy {
   id: string;
   title: string;
   subtitle: string;
-  category: "Agents & retrieval" | "Research" | "Systems";
+  category: "Agents & retrieval" | "Machine learning" | "Research" | "Systems";
   year: string;
   description: string;
   problem: string;
@@ -14,7 +14,15 @@ export interface CaseStudy {
   repo: string;
   metric: string;
   metricLabel: string;
-  visual: "guard" | "boundary" | "graph" | "surface" | "document" | "proxy";
+  visual:
+    | "guard"
+    | "boundary"
+    | "graph"
+    | "surface"
+    | "document"
+    | "proxy"
+    | "audio"
+    | "recommendation";
 }
 
 export const caseStudies: CaseStudy[] = [
@@ -46,6 +54,58 @@ export const caseStudies: CaseStudy[] = [
     metric: "30",
     metricLabel: "bundled safety scenarios",
     visual: "guard",
+  },
+  {
+    id: "echomind",
+    title: "EchoMind",
+    subtitle: "From raw voice to a working ML product.",
+    category: "Machine learning",
+    year: "2026",
+    description:
+      "A speech-emotion classifier connecting MFCC features and a CNN–BiLSTM model to a FastAPI service and an interactive Next.js interface.",
+    problem:
+      "Speech carries information across both local acoustic patterns and time. A useful classifier needs feature extraction, sequence modeling, and an interface that makes its predictions inspectable.",
+    approach:
+      "Extracted 40 MFCC coefficients from 16 kHz audio, trained a convolutional recurrent architecture with four CNN blocks and a bidirectional LSTM, and served eight emotion classes through FastAPI. The frontend supports recording, file uploads, waveforms, and class scores.",
+    evidence:
+      "The repository reports macro F1 of 0.8423 and weighted F1 of 0.8436 on RAVDESS, using an 80/20 stratified split per emotion for speech and song subsets. The training notebook and inference pipeline are included.",
+    limitation:
+      "These are results on the documented RAVDESS split. They do not establish performance on unseen speakers, accents, noisy real-world recordings, or a person's actual emotional state.",
+    stack: ["PyTorch", "CNN–BiLSTM", "MFCC", "FastAPI", "Next.js"],
+    flow: ["Audio", "40 MFCC features", "CNN blocks", "BiLSTM", "Class scores"],
+    repo: "https://github.com/sidg2hp/EchoMind",
+    metric: "0.8423",
+    metricLabel: "repository-reported macro F1 · RAVDESS split",
+    visual: "audio",
+  },
+  {
+    id: "flixpulse",
+    title: "FlixPulse",
+    subtitle: "A recommender you can inspect, not just use.",
+    category: "Machine learning",
+    year: "2026",
+    description:
+      "A movie recommendation product combining matrix factorization, item similarity, cold-start fallbacks, and a full-stack analytics dashboard.",
+    problem:
+      "Recommendations must balance ranking quality with explainability, sparse user histories, and the product experience around the model.",
+    approach:
+      "Prepared a dense Netflix Prize subset, compared SVD and item-based collaborative filtering, and used SVD for recommendations with cached item similarity for explanations. Built a FastAPI backend and React dashboard for discovery, similarity exploration, and analytics.",
+    evidence:
+      "The repository documents 5,702,695 ratings, 21,045 active users, and 1,287 movies. Its SVD evaluation reports RMSE 0.8160, MAP@10 0.7427, NDCG@10 0.8337, and 99.96% user coverage.",
+    limitation:
+      "The measurements describe the project's filtered dense subset and documented evaluation, not all Netflix users or an online A/B test. Popularity fallbacks handle cold start; they do not solve personalization without user history.",
+    stack: ["Python", "SVD", "scikit-learn", "FastAPI", "React"],
+    flow: [
+      "Ratings",
+      "Dense subset",
+      "SVD + item similarity",
+      "Cached API",
+      "Discovery UI",
+    ],
+    repo: "https://github.com/sidg2hp/FlixPulse",
+    metric: "5.7M",
+    metricLabel: "ratings in the documented subset",
+    visual: "recommendation",
   },
   {
     id: "boundary",
@@ -195,18 +255,6 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const moreWork = [
-  {
-    name: "EchoMind",
-    discipline: "Speech emotion recognition",
-    detail: "CNN–BiLSTM · MFCC features · RAVDESS",
-    url: "https://github.com/sidg2hp/EchoMind",
-  },
-  {
-    name: "FlixPulse",
-    discipline: "Recommendation systems",
-    detail: "SVD · collaborative filtering · FastAPI",
-    url: "https://github.com/sidg2hp/FlixPulse",
-  },
   {
     name: "Vid2Article",
     discipline: "AI media pipeline",

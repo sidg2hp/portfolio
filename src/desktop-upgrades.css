@@ -627,3 +627,10 @@
     transition: none !important;
   }
 }
+.ubuntu-desktop-shell:has(.ubuntu-window) ~ .studio-return {
+  display: none;
+}
+.ubuntu-desktop-shell .recruiter-app-timeline {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
