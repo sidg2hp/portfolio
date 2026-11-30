@@ -2,9 +2,9 @@ import { caseStudies, experiences } from "./showcase.ts";
 
 export const profile = {
   name: "Siddhartha Goswami",
-  role: "AI Engineer · Mathematics & Computing at IIT Roorkee",
+  role: "AI Engineer · 4th-year Mathematics & Computing · IIT Roorkee",
   education:
-    "BS-MS Mathematics and Computing · IIT Roorkee · Aug 2023 – May 2028",
+    "4th-year BS–MS Mathematics and Computing · IIT Roorkee · Aug 2023 – May 2028",
   location: "Roorkee, India",
   email: "sidgos010304@gmail.com",
   phone: "+91-8004927995",

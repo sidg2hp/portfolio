@@ -28,6 +28,7 @@ import {
 } from "../content/showcase";
 import { BuildSelector, FeaturedBuilds, FieldNotes } from "./BuildSelector";
 
+import { CareerHighlights } from "./CareerHighlights";
 import { EngineeringLab } from "./EngineeringLab";
 import { ProjectVisual } from "./ProjectVisual";
 
@@ -35,6 +36,7 @@ const navigation = [
   ["Work", "#work"],
   ["Lab", "#lab"],
   ["Experience", "#experience"],
+  ["Achievements", "#achievements"],
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
@@ -261,14 +263,19 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             </div>
             <div className="r-hero-layout">
               <div className="r-hero-copy">
-                <motion.div
-                  className="r-hello-sticker"
-                  initial={{ rotate: -15, scale: 0.7 }}
-                  animate={{ rotate: -5, scale: 1 }}
-                  transition={{ type: "spring", stiffness: 140 }}
+                <div
+                  className="hero-education"
+                  aria-label="Education: 4th-year Mathematics and Computing student at IIT Roorkee"
                 >
-                  HELLO, WORLD. <span>✳</span>
-                </motion.div>
+                  <span>
+                    4th<small>year</small>
+                  </span>
+                  <div>
+                    <strong>IIT Roorkee</strong>
+                    <p>Mathematics &amp; Computing</p>
+                    <span className="education-degree">BS–MS · 2023–2028</span>
+                  </div>
+                </div>
                 <motion.h1
                   id="hero-title"
                   initial={{ opacity: 0, y: 28 }}
@@ -317,6 +324,10 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                     60-second brief
                   </button>
                 </div>
+                <a className="hero-career-link" href="#experience">
+                  <BriefcaseBusiness size={16} /> Internships, research &amp;
+                  achievements
+                </a>
               </div>
               <BuildSelector onSelect={setSelected} />
             </div>
@@ -347,34 +358,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             </div>
           </section>
           <FeaturedBuilds onSelect={setSelected} />
-          <div className="s-credibility">
-            <div className="s-wrap">
-              <span>
-                GROUNDED IN
-                <br />
-                <b>real work.</b>
-              </span>
-              <p>
-                IIT <strong>Roorkee</strong>
-              </p>
-              <p>
-                <strong>Whollar</strong>
-                <small>AI research internship</small>
-              </p>
-              <p>
-                <strong>Hiring Bazaar AI</strong>
-                <small>Software engineering internship</small>
-              </p>
-              <a
-                href="https://codeforces.com/profile/sisyphus_7"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <strong>Codeforces Expert</strong>
-                <small>Peak rating 1607</small>
-              </a>
-            </div>
-          </div>
+          <CareerHighlights />
           <section
             className="s-work s-wrap s-section"
             id="archive"
@@ -502,57 +486,6 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
               <ExternalLink size={14} />
             </a>
           </section>
-          <section
-            className="s-experience s-section"
-            id="experience"
-            aria-labelledby="experience-heading"
-          >
-            <div className="s-wrap">
-              <motion.div {...reveal} className="s-section-heading">
-                <div>
-                  <span className="s-eyebrow">Experience & research</span>
-                  <h2 id="experience-heading">
-                    Where theory
-                    <br />
-                    meets the real thing.
-                  </h2>
-                </div>
-                <p>
-                  Working with teams. Owning systems.
-                  <br />
-                  Asking better questions along the way.
-                </p>
-              </motion.div>
-              <div className="s-timeline">
-                {experiences.map((item, index) => (
-                  <details
-                    key={item.company}
-                    className="s-experience-item"
-                    open={index === 0}
-                  >
-                    <summary>
-                      <span className="s-experience-period">{item.period}</span>
-                      <span className="s-experience-title">
-                        <strong>{item.company}</strong>
-                        <span>{item.role}</span>
-                      </span>
-                      <span className="s-experience-label">{item.label}</span>
-                      <ChevronDown size={19} />
-                    </summary>
-                    <div className="s-experience-body">
-                      <h3>{item.summary}</h3>
-                      <p>{item.text}</p>
-                      <div className="s-tags">
-                        {item.tags.map((tag) => (
-                          <span key={tag}>{tag}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
           <div id="lab">
             <div className="s-wrap s-section">
               <EngineeringLab onSelect={setSelected} />
@@ -630,24 +563,6 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                   <b>Ship</b>FastAPI · Django · Docker · Pytest · CI/CD
                 </span>
               </div>
-            </div>
-          </section>
-          <section className="s-proof s-wrap" aria-label="Achievements">
-            <div>
-              <strong>3×</strong>
-              <span>Hackathon winner</span>
-            </div>
-            <div>
-              <strong>1607</strong>
-              <span>Codeforces peak · Expert</span>
-            </div>
-            <div>
-              <strong>1489</strong>
-              <span>All India Rank · JEE Advanced 2023</span>
-            </div>
-            <div>
-              <strong>841</strong>
-              <span>All India Rank · KVPY SA 2020</span>
             </div>
           </section>
           <section
