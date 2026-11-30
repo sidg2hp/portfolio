@@ -117,7 +117,7 @@ make docker-run
 
 ## Content source
 
-`src/content/showcase.ts` contains the eight public case studies, additional-work archive, and experience history. `src/content/profile.ts` contains identity, skills, achievements, and the desktop catalog; it derives recent projects and experience from the showcase. Express serves the same content. Update these sources when your work changes.
+`src/content/showcase.ts` and `src/content/additional-projects.ts` contain the twelve public case studies, additional-work archive, and experience history. `src/content/profile.ts` contains identity, skills, achievements, and the desktop catalog; it derives recent projects and experience from the showcase. Express serves the same content. Update these sources when your work changes.
 
 The three supplied PDFs are copied without content edits to `public/resumes/`. The software resume is also copied to `public/Siddhartha_Goswami_Resume.pdf`; `/api/resume` serves it and `/api/resume?download=1` downloads it.
 

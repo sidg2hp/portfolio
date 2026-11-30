@@ -1,4 +1,5 @@
 import type { CaseStudy } from "../content/showcase";
+import "../project-archive.css";
 import {
   Check,
   FileText,
@@ -15,6 +16,93 @@ export function ProjectVisual({ project }: { project: CaseStudy }) {
       aria-hidden="true"
     >
       <div className="s-visual-grid" />
+      {project.visual === "instrumentation" && (
+        <div className="archive-art archive-scope">
+          <span>LAYERSCOPE / FIXTURE REPLAY</span>
+          <strong>
+            Inside the
+            <br />
+            forward pass.
+          </strong>
+          <div className="archive-signal">
+            {Array.from({ length: 30 }, (_, i) => (
+              <i
+                key={i}
+                style={{ height: 15 + Math.abs(Math.sin(i * 1.73)) * 65 }}
+              />
+            ))}
+          </div>
+          <small>PACKETS · LAYERS · NUMERICAL FLAGS</small>
+        </div>
+      )}
+      {project.visual === "charging" && (
+        <div className="archive-art archive-charging">
+          <span>GRIDSHIFT / EV TARIFF LAB</span>
+          <strong>
+            Less peak.
+            <br />
+            More possibility.
+          </strong>
+          <div className="archive-hours">
+            {Array.from({ length: 24 }, (_, i) => (
+              <i
+                key={i}
+                style={{
+                  background:
+                    i > 15 && i < 20
+                      ? "#ff9764"
+                      : i < 7
+                        ? "#67b9b0"
+                        : "#d9ff43",
+                  height: 20 + Math.exp(-(((i - 17) / 4) ** 2)) * 65,
+                }}
+              />
+            ))}
+          </div>
+          <small>DEMAND → POLICY → RESPONSE</small>
+        </div>
+      )}
+      {project.visual === "rates" && (
+        <div className="archive-art archive-rates">
+          <span>TERM STRUCTURE / RATE OBSERVATORY</span>
+          <strong>
+            Order in
+            <br />
+            <em>uncertainty.</em>
+          </strong>
+          <svg viewBox="0 0 400 100">
+            <path
+              d="M0 85 Q 130 5 400 15"
+              stroke="currentColor"
+              strokeWidth="3"
+              fill="none"
+            />
+            <path
+              d="M0 30 Q 120 80 400 70"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeDasharray="4 4"
+              fill="none"
+              opacity=".4"
+            />
+          </svg>
+          <small>ILLUSTRATIVE CIR CURVES</small>
+        </div>
+      )}
+      {project.visual === "editorial" && (
+        <div className="archive-art archive-editorial">
+          <span>VID2ARTICLE / THE EDITORIAL ROOM</span>
+          <strong>
+            From spoken.
+            <br />
+            <em>To worth reading.</em>
+          </strong>
+          <div className="archive-type">
+            Aa <span>✳</span>
+          </div>
+          <small>TRANSCRIPT · EXCERPT · SOURCE</small>
+        </div>
+      )}
       {project.visual === "audio" && (
         <div className="r-audio-poster">
           <div>

@@ -1,0 +1,112 @@
+.archive-art {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  overflow: hidden;
+}
+.archive-art > span,
+.archive-art > small {
+  font:
+    12px/1.5 "DM Mono",
+    monospace;
+  letter-spacing: 0.07em;
+}
+.archive-art > strong {
+  font:
+    600 clamp(30px, 3vw, 48px)/1.03 Manrope,
+    sans-serif;
+  letter-spacing: -0.055em;
+  display: block;
+}
+.archive-scope {
+  background: #0c1c14;
+  color: #d8ffaf;
+}
+.archive-signal {
+  height: 75px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin: 12px 0;
+}
+.archive-signal i {
+  width: 7px;
+  background: #d8ffaf;
+  border-radius: 2px;
+  box-shadow: 0 0 15px #97ce6c33;
+}
+.archive-charging {
+  background: #123b28;
+  color: #d9ff43;
+}
+.archive-hours {
+  height: 85px;
+  display: flex;
+  gap: 4px;
+  align-items: end;
+  margin: 10px 0;
+}
+.archive-hours i {
+  flex: 1;
+}
+.archive-rates {
+  background: #eaf0fb;
+  color: #2748db;
+}
+.archive-rates > strong {
+  font:
+    46px/1 Georgia,
+    serif;
+}
+.archive-rates svg {
+  height: 75px;
+  width: 100%;
+  margin: 8px 0;
+}
+.archive-editorial {
+  background: #edc7d2;
+  color: #821b40;
+}
+.archive-editorial > strong {
+  font:
+    42px/1.05 Georgia,
+    serif;
+}
+.archive-type {
+  font:
+    60px/1 Georgia,
+    serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.archive-type span {
+  font-size: 70px;
+}
+.s-project-bottom {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.s-project-bottom > a {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.s-project-bottom > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+@media (max-width: 650px) {
+  .archive-art {
+    padding: 24px;
+    min-height: 280px;
+  }
+  .archive-art > strong {
+    font-size: 38px;
+  }
+}

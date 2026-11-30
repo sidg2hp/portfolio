@@ -1,3 +1,5 @@
+import { additionalProjects } from "./additional-projects";
+
 export interface CaseStudy {
   id: string;
   title: string;
@@ -24,10 +26,15 @@ export interface CaseStudy {
     | "document"
     | "proxy"
     | "audio"
-    | "recommendation";
+    | "recommendation"
+    | "instrumentation"
+    | "charging"
+    | "rates"
+    | "editorial";
 }
 
 export const caseStudies: CaseStudy[] = [
+  ...additionalProjects,
   {
     id: "agentguard",
     title: "AgentGuard",
@@ -77,7 +84,8 @@ export const caseStudies: CaseStudy[] = [
     flow: ["Audio", "40 MFCC features", "CNN blocks", "BiLSTM", "Class scores"],
     repo: "https://github.com/sidg2hp/EchoMind",
     demo: "https://echomind-sidg.vercel.app",
-    demoNote: "Runs the trained model on CPU through a verified ONNX export. Upload or record speech for real inference.",
+    demoNote:
+      "Runs the trained model on CPU through a verified ONNX export. Upload or record speech for real inference.",
     metric: "0.8423",
     metricLabel: "repository-reported macro F1 · RAVDESS split",
     visual: "audio",
@@ -108,7 +116,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     repo: "https://github.com/sidg2hp/FlixPulse",
     demo: "https://flixpulse-sidg.vercel.app",
-    demoNote: "The live demo rebuilds SVD and item KNN on a separate 1M-rating subset. It serves precomputed rankings for 30 anonymized profiles; its evaluation differs from the original report.",
+    demoNote:
+      "The live demo rebuilds SVD and item KNN on a separate 1M-rating subset. It serves precomputed rankings for 30 anonymized profiles; its evaluation differs from the original report.",
     metric: "5.7M",
     metricLabel: "ratings in the documented subset",
     visual: "recommendation",
@@ -168,7 +177,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     repo: "https://github.com/sidg2hp/enterprise-knowledge",
     demo: "https://knowwise-sidg.vercel.app",
-    demoNote: "Try the sample corpus or upload TXT/Markdown. The free demo runs BM25 and local GraphRAG with extractive cited answers. Your corpus stays in your browser and request-scoped server storage.",
+    demoNote:
+      "Try the sample corpus or upload TXT/Markdown. The free demo runs BM25 and local GraphRAG with extractive cited answers. Your corpus stays in your browser and request-scoped server storage.",
     metric: "6",
     metricLabel: "enterprise domains",
     visual: "graph",
@@ -263,12 +273,6 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const moreWork = [
-  {
-    name: "Vid2Article",
-    discipline: "AI media pipeline",
-    detail: "Django · transcription · grounded generation",
-    url: "https://github.com/sidg2hp/Vid2Article",
-  },
   {
     name: "Multimodal Property Valuation",
     discipline: "Applied machine learning",

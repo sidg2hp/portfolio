@@ -52,6 +52,10 @@ const filterOptions: Array<{ id: ProjectFilter; label: string }> = [
 ];
 
 const projectCategories: Record<string, Exclude<ProjectFilter, "all">> = {
+  "Local LLM Instrumentation": "systems",
+  "Dynamic EV Tariff Optimization": "ml",
+  "Stochastic Interest Rate Modelling": "systems",
+  Vid2Article: "genai",
   AgentGuard: "genai",
   EchoMind: "ml",
   "Agent Boundary Bench": "systems",
@@ -209,15 +213,13 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({
     setQuery("");
     const timer = setTimeout(
       () =>
-        document
-          .getElementById(`project-card-${focusTitle}`)
-          ?.scrollIntoView({
-            block: "nearest",
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
-              .matches
-              ? "auto"
-              : "smooth",
-          }),
+        document.getElementById(`project-card-${focusTitle}`)?.scrollIntoView({
+          block: "nearest",
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        }),
       80,
     );
     return () => clearTimeout(timer);
@@ -342,7 +344,9 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({
                 })) ??
               [];
             const projectId = getProjectId(project);
-            const liveDemo = caseStudies.find(item => item.repo === project.link)?.demo;
+            const liveDemo = caseStudies.find(
+              (item) => item.repo === project.link,
+            )?.demo;
 
             return (
               <article
@@ -489,7 +493,18 @@ export const ProjectsApp: React.FC<ProjectsAppProps> = ({
                     </div>
 
                     <div className="projects-app-detail-footer">
-                      {liveDemo && <a className="projects-app-source-link" href={liveDemo} target="_blank" rel="noreferrer"><Sparkles size={15} aria-hidden="true" />Try live demo<ArrowRight size={14} aria-hidden="true" /></a>}
+                      {liveDemo && (
+                        <a
+                          className="projects-app-source-link"
+                          href={liveDemo}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Sparkles size={15} aria-hidden="true" />
+                          Try live demo
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
                       <a
                         className="projects-app-source-link"
                         href={project.link}

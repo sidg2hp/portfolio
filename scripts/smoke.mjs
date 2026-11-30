@@ -37,6 +37,17 @@ assert.ok(
   "Whollar experience missing",
 );
 const projects = await (await read("/api/projects")).json();
+for (const title of [
+  "Local LLM Instrumentation",
+  "Dynamic EV Tariff Optimization",
+  "Stochastic Interest Rate Modelling",
+  "Vid2Article",
+]) {
+  assert.ok(
+    projects.some((item) => item.title === title),
+    `${title} API record missing`,
+  );
+}
 assert.ok(
   projects.some((item) => item.title === "EchoMind"),
   "EchoMind API record missing",
