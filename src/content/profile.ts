@@ -165,6 +165,7 @@ export const projects = [
         "docqa",
         "echomind",
         "instrumentation",
+        "setu",
         "dynamic-ev",
         "stochastic-rates",
         "vid2article",

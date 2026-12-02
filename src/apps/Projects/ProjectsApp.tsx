@@ -52,6 +52,7 @@ const filterOptions: Array<{ id: ProjectFilter; label: string }> = [
 ];
 
 const projectCategories: Record<string, Exclude<ProjectFilter, "all">> = {
+  "Setu · सेतु": "genai",
   "Local LLM Instrumentation": "systems",
   "Dynamic EV Tariff Optimization": "ml",
   "Stochastic Interest Rate Modelling": "systems",

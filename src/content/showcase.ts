@@ -1,4 +1,5 @@
 import { additionalProjects } from "./additional-projects";
+import { setuProject } from "./setu";
 
 export interface CaseStudy {
   id: string;
@@ -30,10 +31,12 @@ export interface CaseStudy {
     | "instrumentation"
     | "charging"
     | "rates"
-    | "editorial";
+    | "editorial"
+    | "setu";
 }
 
 export const caseStudies: CaseStudy[] = [
+  setuProject,
   ...additionalProjects,
   {
     id: "agentguard",

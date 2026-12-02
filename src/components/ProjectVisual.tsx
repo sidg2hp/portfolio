@@ -16,6 +16,20 @@ export function ProjectVisual({ project }: { project: CaseStudy }) {
       aria-hidden="true"
     >
       <div className="s-visual-grid" />
+      {project.visual === "setu" && (
+        <div className="setu-project-poster">
+          <div>
+            <span>SETU / सेतु</span>
+            <strong>
+              Same meaning.
+              <br />
+              Different scripts.
+            </strong>
+          </div>
+          <img src="/projects/setu-search.png" alt="" loading="lazy" />
+          <small>ACTUAL SEARCH WORKBENCH · HINDI / ENGLISH</small>
+        </div>
+      )}
       {project.visual === "instrumentation" && (
         <div className="archive-art archive-scope">
           <span>LAYERSCOPE / FIXTURE REPLAY</span>
