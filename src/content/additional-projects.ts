@@ -2,6 +2,52 @@ import type { CaseStudy } from "./showcase";
 
 export const additionalProjects: CaseStudy[] = [
   {
+    id: "cashflow-copilot",
+    title: "Cashflow Copilot",
+    subtitle: "Invoice automation with approval at every step.",
+    category: "Agents & retrieval",
+    year: "2026",
+    description:
+      "An accounts receivable prototype that drafts invoices from plain language, forecasts payment dates, and requires approval before taking action.",
+    problem:
+      "Small teams need to know which invoices are likely to be paid and which need attention. Sending or changing an invoice also needs a clear approval trail.",
+    approach:
+      "Built structured invoice validation, integer-cent accounting, payer-aware forecasts, and a planner that requires explicit approval for each action. The Node.js service includes mock and PayPal Sandbox adapters, webhook signature verification, and a hash-chained audit log.",
+    evidence:
+      "The repository reports 59 passing offline tests. In its reproducible backtest on 144 settled synthetic invoices, the forecast reduced payment-date mean absolute error from 7.98 to 2.36 days versus using the due date.",
+    limitation:
+      "The backtest uses a deterministic synthetic ledger. The repository documents a mock workflow and lists an end-to-end PayPal Sandbox evidence run as pending.",
+    stack: ["Node.js", "Express", "PayPal APIs", "OpenAPI"],
+    flow: ["Invoice draft", "Validation", "Forecast", "Approval", "Audit log"],
+    repo: "https://github.com/sidg2hp/paypal",
+    metric: "2.36 days",
+    metricLabel: "payment-date MAE · synthetic ledger backtest",
+    visual: "workflow",
+  },
+  {
+    id: "p2p-web-share",
+    title: "P2P Web Share",
+    subtitle: "Direct browser file transfer with integrity checks.",
+    category: "Systems",
+    year: "2026",
+    description:
+      "A WebRTC file-sharing app with invite links, visible transfer progress, and receiver-side SHA-256 verification.",
+    problem:
+      "Two browsers need a way to discover each other, transfer a file, and confirm that the received bytes match what the sender shared.",
+    approach:
+      "Built a React interface and a Node.js signaling server for connection setup. A WebRTC data channel carries the file, and the receiver verifies each chunk and the assembled file before download.",
+    evidence:
+      "The repository documents a two-browser local walkthrough. The interface shows connection status, verified chunks, throughput, and disconnect feedback.",
+    limitation:
+      "The documented demo uses a local signaling server and files under 50 MB. The repository documents no cross-network reliability or throughput benchmark.",
+    stack: ["WebRTC", "React", "Node.js", "Socket.IO", "SHA-256"],
+    flow: ["Share link", "Peer signaling", "Data channel", "Hash checks", "Download"],
+    repo: "https://github.com/sidg2hp/P2P-Web-Share",
+    metric: "SHA-256",
+    metricLabel: "per-chunk and whole-file verification",
+    visual: "workflow",
+  },
+  {
     id: "instrumentation",
     title: "Local LLM Instrumentation",
     subtitle: "Look inside the forward pass.",

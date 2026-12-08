@@ -160,6 +160,8 @@ export const projects = [
   ...caseStudies
     .filter((project) =>
       [
+        "cashflow-copilot",
+        "p2p-web-share",
         "agentguard",
         "boundary",
         "docqa",

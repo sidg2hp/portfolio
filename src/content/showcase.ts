@@ -32,6 +32,7 @@ export interface CaseStudy {
     | "charging"
     | "rates"
     | "editorial"
+    | "workflow"
     | "setu";
 }
 

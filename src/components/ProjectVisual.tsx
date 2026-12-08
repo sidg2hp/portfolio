@@ -16,6 +16,13 @@ export function ProjectVisual({ project }: { project: CaseStudy }) {
       aria-hidden="true"
     >
       <div className="s-visual-grid" />
+      {project.visual === "workflow" && (
+        <div className={`archive-art archive-workflow archive-${project.id}`}>
+          <span>{project.title}</span>
+          <strong>{project.subtitle}</strong>
+          <small>{project.flow.join(" → ")}</small>
+        </div>
+      )}
       {project.visual === "setu" && (
         <div className="setu-project-poster">
           <div>

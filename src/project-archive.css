@@ -27,6 +27,20 @@
   background: #0c1c14;
   color: #d8ffaf;
 }
+.archive-workflow {
+  background: #112539;
+  color: #cbeeff;
+}
+.archive-workflow.archive-cashflow-copilot {
+  background: #18362d;
+  color: #def5ad;
+}
+.archive-workflow > strong {
+  max-width: 17ch;
+}
+.archive-workflow > small {
+  max-width: 42ch;
+}
 .archive-signal {
   height: 75px;
   display: flex;

@@ -40,6 +40,9 @@ const navigation = [
   ["About", "#about"],
   ["Contact", "#contact"],
 ];
+
+const recruiterProjects = ["agentguard", "setu", "cashflow-copilot", "p2p-web-share"]
+  .map((id) => caseStudies.find((project) => project.id === id)!);
 const filters = [
   "All work",
   "Agents & retrieval",
@@ -289,8 +292,8 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                   that <em>goes further.</em>
                 </motion.h1>
                 <p className="s-hero-description">
-                  I'm Siddhartha. I build agents, train models, ship full-stack
-                  products, and get my hands dirty with systems.
+                  I'm Siddhartha. I build and evaluate AI agents, study multilingual
+                  retrieval, and build software from payment workflows to browser networking.
                 </p>
                 <div className="s-hero-actions">
                   <a className="s-button" href="#work">
@@ -745,24 +748,19 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                 </div>
                 <h3>Choose the evidence relevant to your team.</h3>
                 <div className="r-brief-builds">
-                  {["agentguard", "echomind", "knowwise", "netsentinel"].map(
-                    (id) => {
-                      const project = caseStudies.find((p) => p.id === id)!;
-                      return (
-                        <button
-                          key={id}
-                          onClick={() => {
-                            setUtility(null);
-                            setSelected(project);
-                          }}
-                        >
-                          <span>{project.category}</span>
-                          <strong>{project.title}</strong>
-                          <small>{project.subtitle}</small>
-                        </button>
-                      );
-                    },
-                  )}
+                  {recruiterProjects.map((project) => (
+                    <button
+                      key={project.id}
+                      onClick={() => {
+                        setUtility(null);
+                        setSelected(project);
+                      }}
+                    >
+                      <span>{project.category}</span>
+                      <strong>{project.title}</strong>
+                      <small>{project.subtitle}</small>
+                    </button>
+                  ))}
                 </div>
                 <div className="r-brief-actions">
                   <button
