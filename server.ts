@@ -1,5 +1,5 @@
 import express from 'express';
-import { projects, skills, experienceHistory, achievements } from './src/content/profile.ts';
+import { publicApi } from './src/content/public-api.ts';
 import { createServer as createViteServer } from 'vite';
 import Database from 'better-sqlite3';
 import path from 'path';
@@ -57,31 +57,6 @@ db.exec(`
   );
 `);
 
-// --- Data ---
-const PROJECTS = projects.map((project, index) => ({
-  id: index + 1, name: project.link.split('/').pop(), title: project.title,
-  description: project.description, tech: project.stack, link: project.link,
-}));
-const SKILLS = {
-  languages: skills.Languages,
-  generative_ai: skills['GenAI / LLM'],
-  machine_learning: skills['Data Science / ML'],
-  development: skills['Backend / Infrastructure'],
-  math: skills.Math,
-};
-const EXPERIENCE = experienceHistory.map((item, index) => ({
-  id: index + 1, role: item.role, organization: item.organization,
-  period: item.period, description: item.bullets.join(' '),
-}));
-const ACHIEVEMENTS = achievements.map(([title, description]) => ({ title, description }));
-
-const CONTACT = {
-  phone: "+91-8004927995",
-  email: "sidgos010304@gmail.com",
-  linkedin: "https://www.linkedin.com/in/siddhartha-goswami-1a83681b2/",
-  github: "https://github.com/sidg2hp"
-};
-
 // --- Auth Middleware ---
 const authenticateToken = (req, res, next) => {
   if (!JWT_SECRET) return res.status(503).json({ error: "Authentication is not configured" });
@@ -134,32 +109,9 @@ app.get('/api/auth/me', authenticateToken, (req, res) => {
   res.json({ user: (req as any).user });
 });
 
-// Data Routes
-app.get('/api/projects', (req, res) => {
-  setTimeout(() => {
-    res.json(PROJECTS);
-  }, 800);
-});
-
-app.get('/api/skills', (req, res) => {
-  setTimeout(() => {
-    res.json(SKILLS);
-  }, 600);
-});
-
-app.get('/api/experience', (req, res) => {
-  setTimeout(() => {
-    res.json(EXPERIENCE);
-  }, 700);
-});
-
-app.get('/api/achievements', (req, res) => {
-  res.json(ACHIEVEMENTS);
-});
-
-app.get('/api/contact', (req, res) => {
-  res.json(CONTACT);
-});
+for (const [name, value] of Object.entries(publicApi)) {
+  app.get('/api/' + name, (_req, res) => res.json(value));
+}
 
 app.get('/api/highscore', (req, res) => {
   const row = db.prepare('SELECT MAX(score) as highscore FROM highscores').get() as { highscore: number };

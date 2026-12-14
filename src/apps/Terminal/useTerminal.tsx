@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useStore } from "../../store/useStore";
-import axios from "axios";
 import { Loader2 } from "lucide-react";
 import {
   achievements,
@@ -274,31 +273,30 @@ export const useTerminal = () => {
           break;
         }
         case "contact":
-          const contactRes = await axios.get("/api/contact");
           output = (
             <div className="flex flex-col space-y-2 text-sm">
               <div>
                 <span className="w-24 inline-block text-gray-400">Phone:</span>{" "}
-                <span className="text-white">{contactRes.data.phone}</span>
+                <span className="text-white">{profile.phone}</span>
               </div>
               <div>
                 <span className="w-24 inline-block text-gray-400">Email:</span>{" "}
                 <a
-                  href={`mailto:${contactRes.data.email}`}
+                  href={`mailto:${profile.email}`}
                   className="text-blue-400 hover:underline"
                 >
-                  {contactRes.data.email}
+                  {profile.email}
                 </a>
               </div>
               <div>
                 <span className="w-24 inline-block text-gray-400">GitHub:</span>{" "}
                 <a
-                  href={contactRes.data.github}
+                  href={profile.github}
                   target="_blank"
                   rel="noreferrer"
                   className="text-blue-400 hover:underline"
                 >
-                  {contactRes.data.github}
+                  {profile.github}
                 </a>
               </div>
               <div>
@@ -306,7 +304,7 @@ export const useTerminal = () => {
                   LinkedIn:
                 </span>{" "}
                 <a
-                  href={contactRes.data.linkedin}
+                  href={profile.linkedin}
                   target="_blank"
                   rel="noreferrer"
                   className="text-blue-400 hover:underline"

@@ -89,7 +89,13 @@ NODE_ENV=production npm run start
 
 The production server serves the built frontend, exact resume PDF, and API on port 3000. On Windows PowerShell, use `$env:NODE_ENV="production"; npm run start`.
 
-## Deploy on Render
+## Deploy the frontend on Vercel
+
+Vercel serves the Vite build, résumé PDFs, and generated JSON for the public portfolio APIs. `src/content/public-api.ts` supplies the same data to both hosts. The frontend starts a single background request to `/api/backend-wake` on load. Vercel forwards that request to the Render service to start it while the visitor browses. Shared Snake scores and the account API are forwarded to the same service. Snake also saves a personal best in the browser.
+
+The public Vercel project is `portfolio-sidg`. To switch a custom domain, add it to that project and use the exact DNS records from Vercel's domain settings. Keep the Render service's `onrender.com` hostname active for API routing. Verify the site, its PDF download, and the forwarded API before switching records.
+
+## Deploy the backend on Render
 
 The repository includes `render.yaml` with the working Render configuration:
 

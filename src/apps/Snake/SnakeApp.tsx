@@ -8,13 +8,24 @@ const CELL_SIZE = 20;
 const INITIAL_SNAKE = [{ x: 10, y: 10 }];
 const INITIAL_DIRECTION = { x: 1, y: 0 };
 const GAME_SPEED = 100;
+const SCORE_KEY = 'sidg-snake-personal-best';
+
+function readPersonalBest() {
+  try {
+    const value = Number(localStorage.getItem(SCORE_KEY));
+    return Number.isSafeInteger(value) && value >= 0 ? value : 0;
+  } catch {
+    return 0;
+  }
+}
 
 export const SnakeApp: React.FC = () => {
   const [snake, setSnake] = useState(INITIAL_SNAKE);
   const [direction, setDirection] = useState(INITIAL_DIRECTION);
   const [food, setFood] = useState({ x: 15, y: 10 });
   const [score, setScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
+  const [highScore, setHighScore] = useState<number | null>(null);
+  const [personalBest, setPersonalBest] = useState(readPersonalBest);
   const [gameOver, setGameOver] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const gameLoopRef = useRef<NodeJS.Timeout | null>(null);
@@ -57,18 +68,25 @@ export const SnakeApp: React.FC = () => {
 
   const fetchHighScore = async () => {
     try {
-      const res = await axios.get('/api/highscore');
-      setHighScore(res.data.highscore);
+      const res = await axios.get('/api/highscore', { timeout: 75_000 });
+      const shared = res.data?.highscore;
+      if (Number.isSafeInteger(shared) && shared >= 0) {
+        setHighScore(previous => Math.max(previous ?? 0, shared));
+      }
     } catch (e) {
       console.error('Failed to fetch high score');
     }
   };
 
   const saveHighScore = async (newScore: number) => {
-    if (newScore > highScore) {
+    if (newScore > personalBest) {
+      setPersonalBest(newScore);
+      try { localStorage.setItem(SCORE_KEY, String(newScore)); } catch { /* Keep the in-memory score. */ }
+    }
+    if (newScore > (highScore ?? 0)) {
       try {
-        await axios.post('/api/highscore', { score: newScore });
-        setHighScore(newScore);
+        const res = await axios.post('/api/highscore', { score: newScore }, { timeout: 75_000 });
+        if (res.data?.success === true) setHighScore(previous => Math.max(previous ?? 0, newScore));
       } catch (e) {
         console.error('Failed to save high score');
       }
@@ -132,7 +150,8 @@ export const SnakeApp: React.FC = () => {
     <div className="flex flex-col items-center justify-center h-full bg-[#2C2C2C] text-white p-4">
       <div className="mb-4 flex justify-between w-full max-w-[400px]">
         <div className="text-xl font-bold text-[#E95420]">Score: {score}</div>
-        <div className="text-xl font-bold text-yellow-500">High Score: {highScore}</div>
+        <div className="text-xl font-bold text-yellow-500">Personal best: {personalBest}</div>
+        <div className="text-sm text-gray-300">Shared best: {highScore ?? '—'}</div>
       </div>
 
       <div 

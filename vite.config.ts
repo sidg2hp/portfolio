@@ -4,6 +4,7 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
+  define: { 'import.meta.env.VERCEL': JSON.stringify(process.env.VERCEL === '1') },
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
