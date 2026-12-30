@@ -1,5 +1,6 @@
 import { additionalProjects } from "./additional-projects";
 import { setuProject } from "./setu";
+import { recentProjects } from "./recent-projects";
 
 export interface CaseStudy {
   id: string;
@@ -17,6 +18,7 @@ export interface CaseStudy {
   repo: string;
   demo?: string;
   demoNote?: string;
+  screenshot?: { src: string; alt: string };
   metric: string;
   metricLabel: string;
   visual:
@@ -38,6 +40,7 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   setuProject,
+  ...recentProjects,
   ...additionalProjects,
   {
     id: "agentguard",
@@ -277,6 +280,12 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const moreWork = [
+  {
+    name: "Kestra · Tekton plugin",
+    discipline: "Open-source contribution",
+    detail: "Merged upstream · PipelineRun and TaskRun support",
+    url: "https://github.com/kestra-io/plugin-tekton/pull/5",
+  },
   {
     name: "Multimodal Property Valuation",
     discipline: "Applied machine learning",

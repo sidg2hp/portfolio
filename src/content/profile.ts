@@ -1,4 +1,5 @@
-import { caseStudies, experiences } from "./showcase.ts";
+import { caseStudies, experiences, type CaseStudy } from "./showcase.ts";
+import { recentProjects } from "./recent-projects.ts";
 
 export const profile = {
   name: "Siddhartha Goswami",
@@ -156,6 +157,25 @@ const legacyProjects = [
   },
 ];
 
+function toDesktopProject(project: CaseStudy) {
+  return {
+    number: project.id,
+    title: project.title,
+    type: project.subtitle,
+    description: project.description,
+    highlights: [project.approach, project.evidence, project.limitation],
+    stack: project.stack,
+    link: project.repo,
+    category:
+      project.category === "Agents & retrieval"
+        ? "genai"
+        : ["Systems", "Research"].includes(project.category)
+          ? "systems"
+          : "ml",
+    accent: "lime",
+  };
+}
+
 export const projects = [
   ...caseStudies
     .filter((project) =>
@@ -173,28 +193,14 @@ export const projects = [
         "vid2article",
       ].includes(project.id),
     )
-    .map((project) => ({
-      number: project.id,
-      title: project.title,
-      type: project.subtitle,
-      description: project.description,
-      highlights: [project.approach, project.evidence, project.limitation],
-      stack: project.stack,
-      link: project.repo,
-      category:
-        project.category === "Agents & retrieval"
-          ? "genai"
-          : ["Systems", "Research"].includes(project.category)
-            ? "systems"
-            : "ml",
-      accent: "lime",
-    })),
+    .map(toDesktopProject),
   ...legacyProjects.filter(
     (project) =>
       !["Kairon: Deep Research Dual-Agent System", "Video Blog App"].includes(
         project.title,
       ),
   ),
+  ...recentProjects.map(toDesktopProject),
 ];
 
 export const experienceHistory = experiences.map((item) => ({
