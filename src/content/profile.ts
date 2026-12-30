@@ -1,5 +1,6 @@
 import { caseStudies, experiences, type CaseStudy } from "./showcase.ts";
 import { recentProjects } from "./recent-projects.ts";
+import { geoShiftProject, multimodalProject } from "./geospatial.ts";
 
 export const profile = {
   name: "Siddhartha Goswami",
@@ -133,26 +134,8 @@ const legacyProjects = [
     accent: "blue",
   },
   {
+    ...toDesktopProject(multimodalProject),
     number: "07",
-    title: "Multimodal Property Valuation",
-    type: "Multimodal ML research",
-    description:
-      "A research comparison that fuses tabular housing attributes with ResNet18 satellite-image embeddings to estimate property prices.",
-    highlights: [
-      "Uses leakage-safe preprocessing, train-only fitting, lazy image loading, and a PyTorch fusion model combining structured and visual features.",
-      "The repo reports R² ≈ 0.822 for fusion versus 0.8964 for a tabular gradient-boosting baseline and ≈ 0.567 for image-only; the visual signal is useful but not yet better than tabular data.",
-      "Strong discussion of limitations including spatial bias, static imagery, capture-date mismatch, and the need for attention or temporal modeling.",
-    ],
-    stack: [
-      "Python",
-      "PyTorch",
-      "ResNet18",
-      "scikit-learn",
-      "Pandas",
-      "Satellite Imagery",
-    ],
-    link: "https://github.com/sidg2hp/MULTIMODAL-SAT-IMG",
-    category: "ml",
     accent: "teal",
   },
 ];
@@ -201,6 +184,7 @@ export const projects = [
       ),
   ),
   ...recentProjects.map(toDesktopProject),
+  toDesktopProject(geoShiftProject),
 ];
 
 export const experienceHistory = experiences.map((item) => ({

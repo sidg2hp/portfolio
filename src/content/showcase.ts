@@ -1,5 +1,6 @@
 import { additionalProjects } from "./additional-projects";
 import { setuProject } from "./setu";
+import { geoShiftProject, multimodalProject } from "./geospatial";
 import { recentProjects } from "./recent-projects";
 
 export interface CaseStudy {
@@ -39,6 +40,8 @@ export interface CaseStudy {
 }
 
 export const caseStudies: CaseStudy[] = [
+  geoShiftProject,
+  multimodalProject,
   setuProject,
   ...recentProjects,
   ...additionalProjects,
@@ -285,12 +288,6 @@ export const moreWork = [
     discipline: "Open-source contribution",
     detail: "Merged upstream · PipelineRun and TaskRun support",
     url: "https://github.com/kestra-io/plugin-tekton/pull/5",
-  },
-  {
-    name: "Multimodal Property Valuation",
-    discipline: "Applied machine learning",
-    detail: "Satellite imagery · ResNet18 · tabular fusion",
-    url: "https://github.com/sidg2hp/MULTIMODAL-SAT-IMG",
   },
 ];
 
