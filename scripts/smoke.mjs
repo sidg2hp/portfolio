@@ -9,7 +9,7 @@ async function read(path) {
 }
 const html = await (await read("/")).text();
 assert.ok(
-  html.includes("studio-v2-20261129"),
+  html.includes("portfolio-project-index"),
   "Latest portfolio release marker is missing",
 );
 const assets = [...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css))"/g)].map(
@@ -38,6 +38,11 @@ assert.ok(
 );
 const projects = await (await read("/api/projects")).json();
 for (const title of [
+  "Nexus Agile",
+  "TrafficPulse",
+  "MindSettler",
+  "ShieldGrant",
+  "Music CLI",
   "Local LLM Instrumentation",
   "Dynamic EV Tariff Optimization",
   "Stochastic Interest Rate Modelling",
@@ -69,7 +74,7 @@ await Promise.all(
   }),
 );
 await Promise.all(
-  ["/favicon.svg", "/social-preview.png", "/robots.txt", "/sitemap.xml"].map(
+  ["/favicon.svg", "/social-preview.png", "/robots.txt", "/sitemap.xml", "/projects/nexus-agile.webp", "/projects/trafficpulse.webp", "/projects/mindsettler.webp"].map(
     read,
   ),
 );

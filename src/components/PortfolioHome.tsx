@@ -1,9 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "motion/react";
 import {
-  BriefcaseBusiness,
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  GraduationCap,
+  Link2,
   CheckCheck,
-  ChevronDown,
   Command,
   Copy,
   Download,
@@ -23,10 +26,11 @@ import { profile } from "../content/profile";
 import {
   caseStudies,
   experiences,
-  moreWork,
   type CaseStudy,
 } from "../content/showcase";
-import { BuildSelector, FeaturedBuilds, FieldNotes } from "./BuildSelector";
+import { FeaturedWork, WorkCatalog } from "./WorkCatalog";
+import { setuProject, setuCompression } from "../content/setu";
+import "../folio.css";
 
 import { CareerHighlights } from "./CareerHighlights";
 import { EngineeringLab } from "./EngineeringLab";
@@ -34,22 +38,14 @@ import { ProjectVisual } from "./ProjectVisual";
 
 const navigation = [
   ["Work", "#work"],
-  ["Lab", "#lab"],
   ["Experience", "#experience"],
-  ["Achievements", "#achievements"],
-  ["About", "#about"],
+  ["Archive", "#archive"],
+  ["Lab", "#lab"],
   ["Contact", "#contact"],
 ];
 
-const recruiterProjects = ["agentguard", "setu", "cashflow-copilot", "p2p-web-share"]
+const recruiterProjects = ["agentguard", "setu", "nexus-agile", "p2p-web-share"]
   .map((id) => caseStudies.find((project) => project.id === id)!);
-const filters = [
-  "All work",
-  "Agents & retrieval",
-  "Machine learning",
-  "Research",
-  "Systems",
-] as const;
 const resumes = [
   [
     "Software engineering",
@@ -67,12 +63,38 @@ const resumes = [
     "/resumes/Siddhartha_Goswami_Systems.pdf",
   ],
 ];
-const reveal = {
-  initial: { opacity: 0, y: 25 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.1 },
-  transition: { duration: 0.65 },
-};
+function readProjectLink() {
+  const id = new URLSearchParams(window.location.search).get("project");
+  return caseStudies.find((project) => project.id === id) ?? null;
+}
+
+function writeProjectLink(project: CaseStudy | null) {
+  const url = new URL(window.location.href);
+  if (project) url.searchParams.set("project", project.id);
+  else url.searchParams.delete("project");
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+  return url.href;
+}
+
+function SetuComparison() {
+  const [dimensions, setDimensions] = useState<keyof typeof setuCompression>(128);
+  const result = setuCompression[dimensions];
+  return (
+    <section className="folio-comparison" aria-labelledby="setu-comparison-heading">
+      <h3 id="setu-comparison-heading">Storage vs. retrieval</h3>
+      <div className="folio-filters" role="group" aria-label="Embedding dimensions">
+        {([768, 128] as const).map((size) => (
+          <button key={size} type="button" aria-pressed={size === dimensions} onClick={() => setDimensions(size)}>{size} dimensions</button>
+        ))}
+      </div>
+      <dl aria-live="polite">
+        <div><dt>Raw vector size</dt><dd>{result.bytes.toLocaleString("en-US")} bytes</dd></div>
+        <div><dt>Native Hindi Recall@5</dt><dd>{result.recall}</dd></div>
+      </dl>
+      <p>Recorded on the same 100 MIRACL Hindi development queries in a 3,342-passage candidate pool. Vector size assumes 32-bit floats per dimension.</p>
+    </section>
+  );
+}
 
 export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
   onOpenDesktop,
@@ -82,11 +104,11 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
   const [art, setArt] = useState(() => {
     try {
       const saved = localStorage.getItem("sidg-art");
-      return ["arcade", "blueprint", "noir"].includes(saved ?? "")
+      return ["paper", "blueprint", "noir"].includes(saved ?? "")
         ? saved!
-        : "arcade";
+        : "paper";
     } catch {
-      return "arcade";
+      return "paper";
     }
   });
   useEffect(() => {
@@ -94,8 +116,8 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
       localStorage.setItem("sidg-art", art);
     } catch {}
   }, [art]);
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All work");
-  const [selected, setSelected] = useState<CaseStudy | null>(null);
+  const [selected, setSelected] = useState<CaseStudy | null>(readProjectLink);
+  const [linkNotice, setLinkNotice] = useState("");
   const [utility, setUtility] = useState<"resume" | "command" | "brief" | null>(
     null,
   );
@@ -109,6 +131,13 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   const modalOpen = Boolean(selected || utility);
+  const openProject = (project: CaseStudy) => {
+    writeProjectLink(project);
+    setUtility(null);
+    setSelected(project);
+    setQuery("");
+    setLinkNotice("");
+  };
   const close = () => {
     dialog.current?.close();
     setSelected(null);
@@ -163,9 +192,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
     ...caseStudies.map((project) => ({
       name: `Case study: ${project.title}`,
       action: () => {
-        setUtility(null);
-        setSelected(project);
-        setQuery("");
+        openProject(project);
       },
     })),
     {
@@ -191,14 +218,10 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
       },
     },
   ].filter((item) => item.name.toLowerCase().includes(query.toLowerCase()));
-  const visible = caseStudies.filter(
-    (project) => filter === "All work" || project.category === filter,
-  );
-
   return (
     <MotionConfig reducedMotion={motionPaused ? "always" : "user"}>
       <div
-        className="studio"
+        className="studio folio"
         data-art={art}
         data-motion={motionPaused ? "paused" : "playing"}
       >
@@ -253,279 +276,77 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
           </div>
         </header>
         <main id="main">
-          <section
-            className="s-hero s-wrap r-hero"
-            id="top"
-            aria-labelledby="hero-title"
-          >
-            <div className="r-hero-meta">
-              <span className="s-eyebrow">
-                Siddhartha Goswami / Engineer & builder
-              </span>
-              <span>IIT Roorkee · India</span>
-            </div>
-            <div className="r-hero-layout">
-              <div className="r-hero-copy">
-                <div
-                  className="hero-education"
-                  aria-label="Education: 4th-year Mathematics and Computing student at IIT Roorkee"
-                >
-                  <span>
-                    4th<small>year</small>
-                  </span>
-                  <div>
-                    <strong>IIT Roorkee</strong>
-                    <p>Mathematics &amp; Computing</p>
-                    <span className="education-degree">BS–MS · 2023–2028</span>
-                  </div>
-                </div>
-                <motion.h1
-                  id="hero-title"
-                  initial={{ opacity: 0, y: 28 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65 }}
-                >
-                  I make <span>AI work.</span>
-                  <br />
-                  And software
-                  <br />
-                  that <em>goes further.</em>
-                </motion.h1>
-                <p className="s-hero-description">
-                  I'm Siddhartha. I build and evaluate AI agents, study multilingual
-                  retrieval, and build software from payment workflows to browser networking.
-                </p>
-                <div className="s-hero-actions">
-                  <a className="s-button" href="#work">
-                    See selected builds <span>+</span>
-                  </a>
-                  <button
-                    className="s-text-button"
-                    onClick={() => setUtility("resume")}
-                  >
-                    <FileText size={16} /> Grab my résumé
-                  </button>
-                </div>
-                <div className="r-hero-links">
-                  <a href={profile.github} target="_blank" rel="noreferrer">
-                    <Github size={16} />
-                    GitHub
-                  </a>
-                  <a href={`mailto:${profile.email}`}>
-                    <Mail size={16} />
-                    Let's talk
-                  </a>
-                  <button onClick={onOpenDesktop}>
-                    <Terminal size={16} />
-                    Try Ubuntu mode
-                  </button>
-                  <button
-                    className="r-speedrun-link"
-                    onClick={() => setUtility("brief")}
-                  >
-                    <BriefcaseBusiness size={16} />
-                    60-second brief
-                  </button>
-                </div>
-                <a className="hero-career-link" href="#experience">
-                  <BriefcaseBusiness size={16} /> Internships, research &amp;
-                  achievements
-                </a>
-              </div>
-              <BuildSelector onSelect={setSelected} />
-            </div>
-            <div className="r-art-toolbar">
-              <span>ONE ENGINEER. A FEW DIFFERENT FREQUENCIES.</span>
-              <div role="group" aria-label="Portfolio art direction">
-                <button
-                  aria-label={
-                    motionPaused
-                      ? "Enable animations"
-                      : "Pause decorative animations"
-                  }
-                  onClick={() => setMotionPaused(!motionPaused)}
-                >
-                  {motionPaused ? <Play size={14} /> : <Pause size={14} />}
-                </button>
-                <span>Art mode</span>
-                {["arcade", "blueprint", "noir"].map((mode) => (
-                  <button
-                    key={mode}
-                    aria-pressed={art === mode}
-                    onClick={() => setArt(mode)}
-                  >
-                    {mode}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </section>
-          <FeaturedBuilds onSelect={setSelected} />
-          <CareerHighlights />
-          <section
-            className="s-work s-wrap s-section"
-            id="archive"
-            aria-labelledby="work-heading"
-          >
-            <motion.div {...reveal} className="s-section-heading">
-              <div>
-                <span className="s-eyebrow">The full project archive</span>
-                <h2 id="work-heading">
-                  There’s more in the repo.
-                  <br />
-                  <span>Pick your rabbit hole.</span>
-                </h2>
-              </div>
-              <p>
-                Agents, experiments, and systems.
-                <br />
-                The problem, the decisions, and the
-                <br className="s-desktop-break" /> evidence behind each one.
-              </p>
-            </motion.div>
-            <div className="s-work-toolbar">
-              <div
-                className="s-filters"
-                role="group"
-                aria-label="Filter projects"
+          <section className="folio-hero s-wrap" id="top" aria-labelledby="hero-title">
+            <div className="folio-hero-copy">
+              <p className="folio-label folio-role">AI systems · Machine learning · Software</p>
+              <motion.h1
+                id="hero-title"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35 }}
               >
-                {filters.map((item) => (
-                  <button
-                    key={item}
-                    aria-pressed={filter === item}
-                    onClick={() => setFilter(item)}
-                  >
-                    {item}
-                    {item === "All work" && <span>{caseStudies.length}</span>}
-                  </button>
-                ))}
+                Siddhartha<br />Goswami<span>.</span>
+              </motion.h1>
+              <div className="folio-education">
+                <GraduationCap size={23} aria-hidden="true" />
+                <div>
+                  <strong>4th-year student at IIT Roorkee</strong>
+                  <span>BS–MS Mathematics &amp; Computing · 2023–2028</span>
+                </div>
               </div>
-              <span className="s-work-count" role="status">
-                {visible.length} projects
-              </span>
-            </div>
-            <div className="s-projects">
-              {visible.map((project) => (
-                <motion.article
-                  {...reveal}
-                  key={project.id}
-                  className="s-project"
-                >
-                  <button
-                    className="s-project-art-button"
-                    onClick={() => setSelected(project)}
-                    aria-label={`Read ${project.title} case study`}
-                  >
-                    <ProjectVisual project={project} />
-                    <span className="s-project-hover">
-                      Open case study <span>+</span>
-                    </span>
-                  </button>
-                  <div className="s-project-content">
-                    <div className="s-project-meta">
-                      <span>{project.category}</span>
-                      <span>{project.year}</span>
-                    </div>
-                    <h3>
-                      <button onClick={() => setSelected(project)}>
-                        {project.title}
-                        <span>+</span>
-                      </button>
-                    </h3>
-                    <p>{project.description}</p>
-                    <div className="s-project-bottom">
-                      <span>{project.stack.slice(0, 3).join(" / ")}</span>
-                      {project.demo && (
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Try ${project.title} live demo`}
-                        >
-                          Live demo
-                        </a>
-                      )}
-                      <button
-                        onClick={() => setSelected(project)}
-                        aria-label={`Read the story of ${project.title}`}
-                      >
-                        The story <span>+</span>
-                      </button>
-                    </div>
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-            <div className="s-also-built">
-              <div>
-                <span className="s-eyebrow">Also on the workbench</span>
-                <h3>Curiosity takes a few forms.</h3>
+              <p className="folio-intro">
+                I build and evaluate AI systems, from multilingual search and agent release testing to the interfaces people use to inspect the results.
+              </p>
+              <div className="folio-hero-actions">
+                <a className="folio-primary" href="#work">Selected work <ArrowDown size={17} /></a>
+                <button className="folio-inline-link" onClick={() => setUtility("brief")}>60-second brief <ArrowRight size={17} /></button>
               </div>
-              <div>
-                {moreWork.map((item) => (
-                  <a
-                    href={item.url}
-                    key={item.name}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span>
-                      <strong>{item.name}</strong>
-                      <small>{item.discipline}</small>
-                    </span>
-                    <span className="s-more-detail">{item.detail}</span>
-                    <Github size={18} />
-                  </a>
-                ))}
+              <div className="folio-hero-links">
+                <a href="#experience">Internships</a>
+                <a href="#achievements">Achievements</a>
+                <a href="#desktop"><Terminal size={15} /> Ubuntu mode</a>
               </div>
             </div>
-            <a
-              className="s-github-link"
-              href={profile.github}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={17} /> Explore the complete GitHub{" "}
-              <ExternalLink size={14} />
-            </a>
+            <article className="folio-spotlight" aria-labelledby="spotlight-title">
+              <div className="folio-spotlight-top">
+                <span className="folio-label">Retrieval research</span>
+                <a href={setuProject.demo} target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={15} /></a>
+              </div>
+              <button type="button" className="folio-spotlight-cover" onClick={() => openProject(setuProject)} aria-label="Read Setu case study">
+                <img src="/projects/setu-search.png" alt="" fetchPriority="high" />
+                <span><ArrowUpRight size={25} /></span>
+              </button>
+              <div className="folio-spotlight-caption">
+                <div>
+                  <h2 id="spotlight-title"><button type="button" onClick={() => openProject(setuProject)}>Setu <span lang="hi">सेतु</span></button></h2>
+                  <p>Hindi–English search and retrieval evaluation.</p>
+                </div>
+                <div className="folio-spotlight-stat">
+                  <strong>83.3%</strong>
+                  <span>fewer raw vector bytes<br />128d vs. 768d</span>
+                </div>
+              </div>
+            </article>
           </section>
+          <FeaturedWork onSelect={openProject} />
+          <CareerHighlights />
+          <WorkCatalog onSelect={openProject} />
           <div id="lab">
             <div className="s-wrap s-section">
-              <EngineeringLab onSelect={setSelected} />
+              <EngineeringLab onSelect={openProject} />
             </div>
           </div>
-          <FieldNotes />
           <section
             className="s-about s-section"
             id="about"
             aria-labelledby="about-heading"
           >
             <div className="s-wrap s-about-grid">
-              <motion.div {...reveal} className="s-about-art">
-                <span className="s-eyebrow">
-                  Engineer. Experimenter. Persistent debugger.
-                </span>
-                <div className="s-about-monogram">
-                  s<span>g</span>
-                  <i>.</i>
-                </div>
-                <div className="s-about-equation">
-                  build → test → learn
-                  <br />
-                  <span>then make it better.</span>
-                </div>
-                <div className="s-about-art-footer">
-                  <span>Mathematics & Computing</span>
-                  <span>IIT Roorkee</span>
-                </div>
-              </motion.div>
-              <motion.div {...reveal} className="s-about-copy">
-                <span className="s-eyebrow">A little about me</span>
-                <h2 id="about-heading">
-                  I like making things
-                  <br />
-                  that hold up.
-                </h2>
+              <div className="folio-about-title">
+                <h2 id="about-heading">About</h2>
+                <a className="folio-inline-link" href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={16} /></a>
+              </div>
+              <div className="s-about-copy">
                 <p>
                   I'm Siddhartha, a fourth-year Mathematics & Computing student
                   at IIT Roorkee. My work spans AI agents, machine learning,
@@ -548,10 +369,10 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                   <strong>Indian Institute of Technology Roorkee</strong>
                   <small>2023 — 2028</small>
                 </div>
-              </motion.div>
+              </div>
             </div>
             <div className="s-wrap s-toolkit">
-              <h3>Tools follow the problem.</h3>
+              <h3>Tools I use</h3>
               <div>
                 <span>
                   <b>Build</b>Python · C / C++ · TypeScript · SQL
@@ -573,12 +394,9 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             id="contact"
             aria-labelledby="contact-heading"
           >
-            <span className="s-eyebrow">The next interesting problem</span>
             <div className="s-contact-title">
               <h2 id="contact-heading">
-                Have something
-                <br />
-                <em>worth building?</em>
+Get in touch
               </h2>
               <a
                 className="s-contact-circle"
@@ -624,13 +442,11 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             <div>
               <Terminal size={21} />
               <span>
-                <b>A different way to look around.</b>
-                <small>There’s an Ubuntu workspace in here, too.</small>
+                <b>Ubuntu workspace</b>
+                <small>Explore the portfolio through desktop apps and a terminal.</small>
               </span>
             </div>
-            <button onClick={onOpenDesktop}>
-              Enter desktop mode <span>+</span>
-            </button>
+            <a href="#desktop">Enter Ubuntu workspace <ArrowUpRight size={16} /></a>
           </section>
         </main>
         <footer className="s-footer s-wrap">
@@ -639,13 +455,23 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             <i>.</i>
           </a>
           <span>© {new Date().getFullYear()} Siddhartha Goswami</span>
-          <span>Built with curiosity. Backed by evidence.</span>
+          <div className="folio-preferences">
+            <label>Theme <select value={art} onChange={(event) => setArt(event.target.value)}>
+              <option value="paper">Paper</option>
+              <option value="blueprint">Blueprint</option>
+              <option value="noir">Noir</option>
+            </select></label>
+            <button type="button" aria-pressed={motionPaused} aria-label="Pause animations" onClick={() => setMotionPaused(!motionPaused)}>
+              {motionPaused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
+          </div>
           <a href="#top">Back to top</a>
         </footer>
         <dialog
           ref={dialog}
           className={`s-dialog ${utility === "command" ? "s-command-dialog" : ""}`}
           onClose={() => {
+            writeProjectLink(null);
             setSelected(null);
             setUtility(null);
             setQuery("");
@@ -665,17 +491,27 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             </button>
             {selected && (
               <>
-                <ProjectVisual project={selected} />
+                {selected.screenshot ? <img className="folio-case-screenshot" src={selected.screenshot.src} alt={selected.screenshot.alt} /> : <ProjectVisual project={selected} />}
                 <div className="s-case-body">
                   <span className="s-eyebrow">
                     {selected.category} / {selected.year}
                   </span>
                   <h2 id="s-dialog-title">{selected.title}</h2>
                   <p className="s-case-subtitle">{selected.subtitle}</p>
+                  <button type="button" className="folio-inline-link" onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(writeProjectLink(selected));
+                      setLinkNotice("Link copied");
+                    } catch {
+                      setLinkNotice("The case study link is in your address bar.");
+                    }
+                  }}><Link2 size={16} /> Copy case study link</button>
+                  <span className="folio-link-notice" role="status">{linkNotice}</span>
                   <div className="s-case-metric">
                     <strong>{selected.metric}</strong>
                     <span>{selected.metricLabel}</span>
                   </div>
+                  {selected.id === "setu" && <SetuComparison />}
                   <div className="s-case-flow" aria-label="Architecture">
                     {selected.flow.map((item, index) => (
                       <React.Fragment key={item}>
@@ -688,7 +524,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                     ["The problem", selected.problem],
                     ["What I built", selected.approach],
                     ["What the evidence says", selected.evidence],
-                    ["The honest boundary", selected.limitation],
+                    ["Limitations", selected.limitation],
                   ].map(([heading, text]) => (
                     <section className="s-case-section" key={heading}>
                       <h3>{heading}</h3>
@@ -730,9 +566,9 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             {utility === "brief" && (
               <div className="s-utility-body r-brief">
                 <span className="s-eyebrow">
-                  Recruiter speedrun / 60-second brief
+                  Experience and selected work
                 </span>
-                <h2 id="s-dialog-title">The useful version.</h2>
+                <h2 id="s-dialog-title">60-second brief</h2>
                 <p>
                   {profile.name} · BS–MS Mathematics & Computing, IIT Roorkee ·
                   2023–2028
@@ -746,15 +582,12 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                     </div>
                   ))}
                 </div>
-                <h3>Choose the evidence relevant to your team.</h3>
+                <h3>Selected case studies</h3>
                 <div className="r-brief-builds">
                   {recruiterProjects.map((project) => (
                     <button
                       key={project.id}
-                      onClick={() => {
-                        setUtility(null);
-                        setSelected(project);
-                      }}
+                      onClick={() => openProject(project)}
                     >
                       <span>{project.category}</span>
                       <strong>{project.title}</strong>
@@ -779,12 +612,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             )}
             {utility === "resume" && (
               <div className="s-utility-body">
-                <span className="s-eyebrow">The one-page version</span>
-                <h2 id="s-dialog-title">Choose your lens.</h2>
-                <p>
-                  Three perspectives on the same work. Pick the résumé most
-                  relevant to your team.
-                </p>
+                <h2 id="s-dialog-title">Download a résumé</h2>
                 <div className="s-resume-options">
                   {resumes.map(([title, detail, href]) => (
                     <a href={href} target="_blank" rel="noreferrer" key={title}>
@@ -802,7 +630,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
             )}
             {utility === "command" && (
               <div className="s-command-body">
-                <h2 id="s-dialog-title">Find your way around.</h2>
+                <h2 id="s-dialog-title">Quick navigation</h2>
                 <label>
                   <Search size={20} />
                   <input

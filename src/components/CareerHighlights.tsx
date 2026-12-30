@@ -41,16 +41,10 @@ export function CareerHighlights() {
         <div className="s-wrap">
           <div className="career-heading">
             <div>
-              <span className="s-eyebrow">Internships & research</span>
-              <h2 id="experience-heading">
-                Real teams.
-                <br />
-                <span>Work I’ve owned.</span>
-              </h2>
+              <h2 id="experience-heading">Experience</h2>
             </div>
             <p>
-              AI evaluation at Whollar. Production engineering at Hiring Bazaar
-              AI. Scientific ML research at IIT Roorkee.
+              AI evaluation, production retrieval, and scientific ML research.
             </p>
           </div>
           <div className="career-grid">
@@ -89,17 +83,8 @@ export function CareerHighlights() {
       >
         <div className="career-heading">
           <div>
-            <span className="s-eyebrow">Achievements</span>
-            <h2 id="achievements-heading">
-              A few hard-earned
-              <br />
-              <span>milestones.</span>
-            </h2>
+              <h2 id="achievements-heading">Achievements</h2>
           </div>
-          <p>
-            Competitive problem solving, national examinations, and turning
-            ideas into things that work.
-          </p>
         </div>
         <div className="milestone-grid">
           {milestones.map((item) => (

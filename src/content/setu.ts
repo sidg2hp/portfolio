@@ -1,5 +1,10 @@
 import type { CaseStudy } from "./showcase";
 
+export const setuCompression = {
+  768: { bytes: 3072, recall: "72.3%" },
+  128: { bytes: 512, recall: "68.8%" },
+} as const;
+
 export const setuProject: CaseStudy = {
   id: "setu",
   title: "Setu · सेतु",
