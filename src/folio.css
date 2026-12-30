@@ -1,14 +1,14 @@
 .studio.folio[data-art] {
-  --s-bg: #f3f0f8;
-  --s-panel: #fcfaff;
-  --s-text: #251d38;
-  --s-muted: #5d546e;
-  --s-line: #d6ccdf;
-  --s-accent: #53369e;
-  --s-mint: #49317b;
-  --r-secondary: #623e9b;
-  --r-ink: #251d38;
-  --folio-stage: #251c37;
+  --s-bg: #f9f6eb;
+  --s-panel: #fffdf6;
+  --s-text: #252538;
+  --s-muted: #59586b;
+  --s-line: #d5cfbf;
+  --s-accent: #263cb5;
+  --s-mint: #293ea5;
+  --r-secondary: #263cb5;
+  --r-ink: #252538;
+  --folio-stage: #2439b3;
   --folio-stage-text: #fbf3ff;
   --folio-peach: #ffb895;
   --folio-heading: "Bricolage Grotesque", "Manrope", sans-serif;
@@ -67,7 +67,13 @@
   gap: clamp(30px, 6vw, 84px);
   padding-block: clamp(52px, 8vw, 110px) clamp(58px, 7vw, 90px);
 }
-.folio-role { margin-bottom: 18px; color: var(--s-accent); }
+.folio-role {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 5px 9px;
+  color: var(--s-accent);
+  border-left: 3px solid currentColor;
+}
 .folio-hero h1 {
   margin: 0 0 23px;
   font-size: clamp(3.4rem, 7.3vw, 7.1rem);
@@ -99,48 +105,10 @@
   padding: 10px 15px;
   color: var(--folio-stage-text);
   background: var(--folio-stage);
-  border-radius: 5px;
+  border-radius: 2px;
 }
 .folio .folio-inline-link { color: var(--s-accent); }
 .folio-inline-link:hover, .folio-hero-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.folio-spotlight {
-  min-width: 0;
-  padding: clamp(12px, 2vw, 22px);
-  border-radius: 9px;
-  color: var(--folio-stage-text);
-  background: var(--folio-stage);
-  box-shadow: 8px 8px 0 var(--s-line);
-}
-.folio-spotlight :focus-visible { outline-color: var(--folio-peach); }
-.folio-spotlight-top, .folio-spotlight-caption { display: flex; justify-content: space-between; align-items: center; gap: 13px; }
-.folio-spotlight-top { padding: 0 1px 12px; }
-.folio-spotlight-top .folio-label { color: var(--folio-peach); }
-.folio-spotlight-top a, .folio-feature-caption a { display: inline-flex; align-items: center; gap: 4px; font-size: .79rem; font-weight: 800; }
-.folio button.folio-spotlight-cover, .folio button.folio-cover { padding: 0; display: block; width: 100%; position: relative; overflow: hidden; text-align: left; cursor: pointer; }
-.folio-spotlight-cover { border-radius: 5px; aspect-ratio: 1.66; }
-.folio-spotlight-cover img, .folio-cover > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .35s ease; }
-.folio-spotlight-cover:hover img, .folio-cover:hover > img { transform: scale(1.035); }
-.folio-spotlight-cover > span, .folio-cover-arrow {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  inset: auto 11px 11px auto;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  color: #251d38;
-  background: var(--folio-peach);
-  transition: transform .2s ease;
-}
-.folio-spotlight-cover:hover > span, .folio-cover:hover .folio-cover-arrow { transform: rotate(10deg); }
-.folio-spotlight-caption { padding: 17px 0 0; }
-.folio-spotlight-caption h2 { font-size: clamp(1.4rem, 3vw, 2.6rem); letter-spacing: -.038em; line-height: 1; margin: 0; }
-.folio-spotlight-caption button { padding: 0; cursor: pointer; }
-.folio-spotlight-caption h2 span { font-size: .63em; color: var(--folio-peach); margin-left: .2em; }
-.folio-spotlight-caption p { margin: 7px 0 0; color: #e5d9ed; font-size: clamp(.73rem, 1.2vw, .92rem); line-height: 1.45; }
-.folio-spotlight-stat { flex: none; border-left: 1px solid #ffffff44; padding-left: clamp(8px, 1.8vw, 19px); }
-.folio-spotlight-stat strong { display: block; color: var(--folio-peach); font-family: var(--folio-heading); font-size: clamp(1.25rem, 2.2vw, 1.9rem); line-height: 1; }
-.folio-spotlight-stat span { display: block; font-size: .65rem; line-height: 1.35; margin-top: 4px; }
 .folio-selected, .folio-catalog { padding-block: 29px clamp(54px, 8vw, 103px); border-top: 1px solid var(--s-line); }
 .folio-section-head { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
 .folio-section-head h2, .folio-about-title h2, .folio .career-heading h2 {
@@ -149,19 +117,6 @@
   letter-spacing: -.052em;
   line-height: .98;
 }
-.folio-feature-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 29px 19px; }
-.folio-feature { grid-column: span 5; min-width: 0; }
-.folio-feature:nth-child(4n + 1), .folio-feature:nth-child(4n) { grid-column: span 7; }
-.folio button.folio-cover { aspect-ratio: 1.9; background: var(--folio-stage); border-radius: 5px; }
-.folio-feature:nth-child(4n + 1) .folio-cover, .folio-feature:nth-child(4n) .folio-cover { aspect-ratio: 2.66; }
-.folio-cover .s-project-visual { height: 100%; min-height: 0; aspect-ratio: auto; pointer-events: none; }
-.folio-feature-caption { padding: 12px 0 0; position: relative; }
-.folio-feature-caption .folio-label { display: block; color: var(--s-accent); }
-.folio-feature-caption h3 { margin: 4px 0; font-family: var(--folio-heading); font-size: clamp(1.4rem, 3vw, 2.35rem); line-height: 1; letter-spacing: -.04em; }
-.folio-feature-caption h3 button { padding: 0; text-align: left; cursor: pointer; }
-.folio-feature-caption h3 button:hover { text-decoration: underline; text-underline-offset: .15em; }
-.folio-feature-caption p { color: var(--s-muted); font-size: .92rem; margin: 6px 0 0; }
-.folio-feature-caption a { color: var(--s-accent); min-height: 35px; }
 .folio .career-highlights { padding: 0 0 clamp(55px, 8vw, 96px); background: none; }
 .folio .career-experience, .folio .career-achievements { background: none; color: var(--s-text); border: 0; padding-block: 36px 24px; }
 .folio .career-experience > .s-wrap, .folio .career-achievements { border-top: 1px solid var(--s-line); }
@@ -258,10 +213,7 @@
   .folio .s-nav { height: 61px; }
   .folio-hero { grid-template-columns: minmax(0, 1fr); padding-block: 41px 49px; }
   .folio-hero h1 { font-size: clamp(3.3rem, 13vw, 5.6rem); }
-  .folio-spotlight { box-shadow: 4px 4px 0 var(--s-line); }
-  .folio-feature-grid { grid-template-columns: minmax(0, 1fr); }
-  .folio-feature, .folio-feature:nth-child(n) { grid-column: auto; }
-  .folio-feature:nth-child(n) .folio-cover { aspect-ratio: 1.9; }
+  .folio-role { font-size: .67rem; letter-spacing: .035em; }
   .folio .career-heading, .folio .s-about-grid { grid-template-columns: 1fr; }
   .folio .career-heading { display: grid; gap: 9px; justify-content: start; align-items: start; }
   .folio .milestone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

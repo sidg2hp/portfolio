@@ -29,6 +29,7 @@ import {
   type CaseStudy,
 } from "../content/showcase";
 import { FeaturedWork, WorkCatalog } from "./WorkCatalog";
+import { SetuPreview } from "./ProjectPreviews";
 import { setuProject, setuCompression } from "../content/setu";
 import "../folio.css";
 
@@ -291,7 +292,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                 <GraduationCap size={23} aria-hidden="true" />
                 <div>
                   <strong>4th-year student at IIT Roorkee</strong>
-                  <span>BS–MS Mathematics &amp; Computing · 2023–2028</span>
+                  <span>BS–MS Mathematics &amp; Computing · 2023⁠–⁠2028</span>
                 </div>
               </div>
               <p className="folio-intro">
@@ -307,26 +308,7 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                 <a href="#desktop"><Terminal size={15} /> Ubuntu mode</a>
               </div>
             </div>
-            <article className="folio-spotlight" aria-labelledby="spotlight-title">
-              <div className="folio-spotlight-top">
-                <span className="folio-label">Retrieval research</span>
-                <a href={setuProject.demo} target="_blank" rel="noreferrer">Open demo <ArrowUpRight size={15} /></a>
-              </div>
-              <button type="button" className="folio-spotlight-cover" onClick={() => openProject(setuProject)} aria-label="Read Setu case study">
-                <img src="/projects/setu-search.png" alt="" fetchPriority="high" />
-                <span><ArrowUpRight size={25} /></span>
-              </button>
-              <div className="folio-spotlight-caption">
-                <div>
-                  <h2 id="spotlight-title"><button type="button" onClick={() => openProject(setuProject)}>Setu <span lang="hi">सेतु</span></button></h2>
-                  <p>Hindi–English search and retrieval evaluation.</p>
-                </div>
-                <div className="folio-spotlight-stat">
-                  <strong>83.3%</strong>
-                  <span>fewer raw vector bytes<br />128d vs. 768d</span>
-                </div>
-              </div>
-            </article>
+            <SetuPreview onOpen={() => openProject(setuProject)} />
           </section>
           <FeaturedWork onSelect={openProject} />
           <CareerHighlights />

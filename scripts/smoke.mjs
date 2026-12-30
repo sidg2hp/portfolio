@@ -9,7 +9,7 @@ async function read(path) {
 }
 const html = await (await read("/")).text();
 assert.ok(
-  html.includes("portfolio-project-index"),
+  html.includes("portfolio-project-previews"),
   "Latest portfolio release marker is missing",
 );
 const assets = [...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css))"/g)].map(

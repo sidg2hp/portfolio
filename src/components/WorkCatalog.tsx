@@ -2,14 +2,14 @@ import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react";
 import { caseStudies, moreWork, type CaseStudy } from "../content/showcase";
 import { profile } from "../content/profile";
-import { ProjectVisual } from "./ProjectVisual";
+import { EchoPreview, GuardPreview, NexusPreview, TrafficPreview } from "./ProjectPreviews";
 
 const featured = [
-  { id: "nexus-agile", focus: "Constraint solving · product engineering" },
-  { id: "agentguard", focus: "AI agents · evaluation" },
-  { id: "trafficpulse", focus: "Simulation · systems" },
-  { id: "echomind", focus: "Audio · applied ML" },
-].map(({ id, focus }) => ({ project: caseStudies.find((item) => item.id === id)!, focus }));
+  { id: "nexus-agile", Preview: NexusPreview },
+  { id: "agentguard", Preview: GuardPreview },
+  { id: "trafficpulse", Preview: TrafficPreview },
+  { id: "echomind", Preview: EchoPreview },
+].map(({ id, Preview }) => ({ project: caseStudies.find((item) => item.id === id)!, Preview }));
 
 const filters = ["All work", "Agents & retrieval", "Machine learning", "Research", "Systems"] as const;
 type OpenProject = (project: CaseStudy) => void;
@@ -22,19 +22,18 @@ export function FeaturedWork({ onSelect }: { onSelect: OpenProject }) {
         <a className="folio-inline-link" href="#archive">All projects <ArrowDown size={17} /></a>
       </div>
       <div className="folio-feature-grid">
-        {featured.map(({ project, focus }) => (
+        {featured.map(({ project, Preview }) => (
           <article key={project.id} className={`folio-feature folio-feature-${project.id}`}>
-            <button type="button" className="folio-cover" onClick={() => onSelect(project)} aria-label={`Read ${project.title} case study`}>
-              {project.screenshot ? (
-                <img src={project.screenshot.src} alt="" width="1200" height="750" loading="lazy" />
-              ) : <ProjectVisual project={project} />}
-              <span className="folio-cover-arrow"><ArrowUpRight size={24} /></span>
-            </button>
             <div className="folio-feature-caption">
-              <span className="folio-label">{focus}</span>
-              <h3><button type="button" onClick={() => onSelect(project)}>{project.title}</button></h3>
+              <h3>{project.title}</h3>
               <p>{project.subtitle}</p>
-              {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} demo`}>Demo <ArrowUpRight size={15} /></a>}
+            </div>
+            <Preview />
+            <div className="feature-links">
+              <button type="button" onClick={() => onSelect(project)} aria-label={`Read ${project.title} case study`}>
+                Case study <ArrowUpRight size={16} aria-hidden="true" />
+              </button>
+              {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} demo`}>Live demo <ArrowUpRight size={15} aria-hidden="true" /></a>}
             </div>
           </article>
         ))}
