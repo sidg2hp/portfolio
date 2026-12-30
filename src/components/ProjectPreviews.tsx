@@ -1,6 +1,5 @@
 import { useState, type CSSProperties } from "react";
-import { ArrowUpRight } from "lucide-react";
-import { setuCompression, setuProject } from "../content/setu";
+import { setuCompression } from "../content/setu";
 import "../project-previews.css";
 
 function Choices({ label, options, active, onChange }: {
@@ -20,20 +19,16 @@ function Choices({ label, options, active, onChange }: {
   );
 }
 
-export function SetuPreview({ onOpen }: { onOpen: () => void }) {
-  const [view, setView] = useState(0);
-  const dimensions = view === 1 ? 768 : 128;
+export function SetuPreview() {
+  const [view, setView] = useState(1);
+  const dimensions = view === 0 ? 768 : 128;
   const evidence = setuCompression[dimensions];
   return (
-    <article className="folio-spotlight preview-setu" aria-labelledby="spotlight-title">
-      <div className="setu-title">
-        <div><h2 id="spotlight-title">Setu <span lang="hi">सेतु</span></h2><p>Hindi–English search</p></div>
-        <a href={setuProject.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>
-      </div>
-      <Choices label="Setu preview" options={["Search interface", "768d", "128d"]} active={view} onChange={setView} />
+    <div className="project-preview">
+      <Choices label="Setu preview" options={["768d", "128d", "Search interface"]} active={view} onChange={setView} />
       <div className="setu-stage">
-        {view === 0 ? (
-          <img className="preview-enter" src="/projects/setu-search.png" alt="Setu’s search interface with an English and Hindi query example and retrieval settings" fetchPriority="high" />
+        {view === 2 ? (
+          <img className="preview-enter" src="/projects/setu-search.png" alt="Setu’s search interface with an English and Hindi query example and retrieval settings" loading="lazy" />
         ) : (
           <div className="setu-reading" aria-live="polite">
             <p>{dimensions}-dimensional embedding</p>
@@ -46,8 +41,30 @@ export function SetuPreview({ onOpen }: { onOpen: () => void }) {
           </div>
         )}
       </div>
-      <button className="setu-case-link" type="button" onClick={onOpen}>Read Setu case study <ArrowUpRight size={17} aria-hidden="true" /></button>
-    </article>
+    </div>
+  );
+}
+
+const knowwiseStages = [
+  { name: "Route", title: "Choose a business domain", detail: "The router narrows the request to one of six domains before looking for evidence." },
+  { name: "Retrieve", title: "Find relevant evidence", detail: "BM25 ranks document chunks and graph context connects related entities and passages." },
+  { name: "Cite", title: "Return an inspectable answer", detail: "The answer points to its source chunks. When evidence is insufficient, Knowwise abstains." },
+];
+
+export function KnowwisePreview() {
+  const [active, setActive] = useState(0);
+  const stage = knowwiseStages[active];
+  return (
+    <div className="project-preview">
+      <Choices label="Knowwise evidence workflow" options={knowwiseStages.map(({ name }) => name)} active={active} onChange={setActive} />
+      <div className="knowwise-reading" aria-live="polite">
+        <div key={stage.name} className="preview-enter">
+          <strong>{stage.title}</strong>
+          <p>{stage.detail}</p>
+        </div>
+        <div className="preview-meter" aria-hidden="true"><i style={{ "--fill": (active + 1) / knowwiseStages.length } as CSSProperties} /></div>
+      </div>
+    </div>
   );
 }
 

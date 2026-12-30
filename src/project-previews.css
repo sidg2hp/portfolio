@@ -1,37 +1,11 @@
-.folio .preview-setu {
-  --preview-ink: #fff9e9;
+.folio-feature-setu {
   --preview-accent: #ff8d73;
+  --preview-line: #fff9e953;
   background: #263bb5;
-  color: var(--preview-ink);
-  padding: clamp(15px, 2.1vw, 27px);
-  box-shadow: 8px 8px 0 #ff8d73;
-  min-width: 0;
-  position: relative;
-  isolation: isolate;
+  color: #fff9e9;
+  border-radius: 2px 2px 28px 2px;
 }
-.preview-setu::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 auto auto;
-  width: 47%;
-  height: 57%;
-  background: repeating-linear-gradient(128deg, transparent 0 9px, #d9e4ff35 9px 10px);
-  clip-path: polygon(55% 0, 100% 0, 100% 100%, 0 100%);
-  pointer-events: none;
-}
-.folio .preview-setu :focus-visible { outline-color: var(--preview-accent); }
-.setu-title { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
-.setu-title h2 {
-  margin: 0;
-  line-height: .95;
-  font-weight: 800;
-  font-size: clamp(3.1rem, 6.1vw, 5.8rem);
-  letter-spacing: -.06em;
-}
-.setu-title h2 span { color: var(--preview-accent); font-size: .57em; letter-spacing: normal; }
-.setu-title p { margin: 6px 0 0; font-size: .89rem; }
-.setu-title a, .folio .setu-case-link, .feature-links > * {
+.feature-links > * {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -41,20 +15,16 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.setu-title a { flex-shrink: 0; }
-.folio .setu-case-link { padding: 0; min-height: 44px; margin-top: 5px; cursor: pointer; }
 .setu-stage {
   display: grid;
-  margin-top: 10px;
-  aspect-ratio: 1.95;
-  min-height: 200px;
+  min-height: 175px;
   background: #f9f6eb;
   color: #252538;
 }
-.setu-stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top left; }
+.setu-stage img { display: block; width: 100%; height: 175px; object-fit: cover; object-position: top left; }
 .preview-enter { animation: preview-arrive .28s ease-out; }
 @keyframes preview-arrive { from { opacity: .3; } to { opacity: 1; } }
-.setu-reading { align-self: center; padding: clamp(12px, 3vw, 26px); }
+.setu-reading { align-self: center; padding: clamp(12px, 2vw, 20px); }
 .setu-reading > p { color: #263bb5; margin-bottom: 7px; font-weight: 800; }
 .setu-reading dl, .traffic-reading { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
 .setu-reading dt, .traffic-reading dt { font-size: .79rem; font-weight: 700; }
@@ -95,7 +65,7 @@
 }
 .folio-feature-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .folio-feature { padding: clamp(15px, 2.1vw, 27px); min-width: 0; display: flex; flex-direction: column; }
@@ -113,6 +83,28 @@
 .project-preview small, .setu-reading small { font-size: .73rem; line-height: 1.45; }
 .feature-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 11px; border-top: 1px solid var(--preview-line); }
 .folio .feature-links button { padding: 0; font-size: .84rem; font-weight: 800; cursor: pointer; }
+
+.folio-feature-knowwise {
+  --preview-accent: #852e4b;
+  --preview-selected-ink: #fff;
+  --preview-line: #852e4b57;
+  background: #f8dedf;
+  color: #421e2a;
+  border-radius: 2px 2px 2px 28px;
+}
+.knowwise-reading {
+  padding: 14px;
+  min-height: 142px;
+  border-left: 3px solid #852e4b;
+  background: #fff3ef;
+}
+.knowwise-reading strong {
+  font-family: var(--folio-heading);
+  font-size: clamp(1.25rem, 2.6vw, 2.05rem);
+  line-height: 1.1;
+}
+.knowwise-reading p { font-size: .85rem; margin: 7px 0 13px; }
+.knowwise-reading .preview-meter { --preview-meter-color: #852e4b; }
 
 .folio-feature-nexus-agile {
   --preview-accent: #fbc455;
@@ -216,11 +208,9 @@
 .echo-reading p { font-size: .82rem; margin-bottom: 0; }
 
 @media (max-width: 850px) {
-  .folio-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .echo-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 690px) {
-  .folio .preview-setu { box-shadow: 4px 4px 0 #ff8d73; }
   .folio-feature-grid { grid-template-columns: minmax(0, 1fr); }
   .echo-layout { grid-template-columns: minmax(85px, .8fr) minmax(0, 1fr); }
 }

@@ -2,15 +2,20 @@ import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, Search, X } from "lucide-react";
 import { caseStudies, moreWork, type CaseStudy } from "../content/showcase";
 import { profile } from "../content/profile";
-import { EchoPreview, GuardPreview, NexusPreview, TrafficPreview } from "./ProjectPreviews";
+import { EchoPreview, GuardPreview, KnowwisePreview, NexusPreview, SetuPreview, TrafficPreview } from "./ProjectPreviews";
 
 const featured = [
-  { id: "nexus-agile", Preview: NexusPreview },
+  { id: "knowwise", Preview: KnowwisePreview },
   { id: "agentguard", Preview: GuardPreview },
+  { id: "nexus-agile", Preview: NexusPreview },
   { id: "trafficpulse", Preview: TrafficPreview },
   { id: "echomind", Preview: EchoPreview },
+  { id: "setu", Preview: SetuPreview },
 ].map(({ id, Preview }) => ({ project: caseStudies.find((item) => item.id === id)!, Preview }));
 
+const catalog = [...caseStudies].sort(
+  (left, right) => Number(right.id === "knowwise") - Number(left.id === "knowwise"),
+);
 const filters = ["All work", "Agents & retrieval", "Machine learning", "Research", "Systems"] as const;
 type OpenProject = (project: CaseStudy) => void;
 
@@ -46,7 +51,7 @@ export function WorkCatalog({ onSelect }: { onSelect: OpenProject }) {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All work");
   const [search, setSearch] = useState("");
   const terms = search.trim().toLowerCase().replace(/[–—]/g, "-").split(/\s+/).filter(Boolean);
-  const visible = caseStudies.filter((project) => {
+  const visible = catalog.filter((project) => {
     const text = [project.id, project.title, project.description, project.category, ...project.stack].join(" ").toLowerCase().replace(/[–—]/g, "-");
     return (filter === "All work" || filter === project.category) && terms.every((term) => text.includes(term));
   });

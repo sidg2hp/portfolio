@@ -29,8 +29,7 @@ import {
   type CaseStudy,
 } from "../content/showcase";
 import { FeaturedWork, WorkCatalog } from "./WorkCatalog";
-import { SetuPreview } from "./ProjectPreviews";
-import { setuProject, setuCompression } from "../content/setu";
+import { setuCompression } from "../content/setu";
 import "../folio.css";
 
 import { CareerHighlights } from "./CareerHighlights";
@@ -45,7 +44,7 @@ const navigation = [
   ["Contact", "#contact"],
 ];
 
-const recruiterProjects = ["agentguard", "setu", "nexus-agile", "p2p-web-share"]
+const recruiterProjects = ["knowwise", "agentguard", "nexus-agile", "p2p-web-share"]
   .map((id) => caseStudies.find((project) => project.id === id)!);
 const resumes = [
   [
@@ -288,6 +287,8 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
               >
                 Siddhartha<br />Goswami<span>.</span>
               </motion.h1>
+            </div>
+            <div className="folio-hero-details">
               <div className="folio-education">
                 <GraduationCap size={23} aria-hidden="true" />
                 <div>
@@ -308,7 +309,6 @@ export const PortfolioHome: React.FC<{ onOpenDesktop: () => void }> = ({
                 <a href="#desktop"><Terminal size={15} /> Ubuntu mode</a>
               </div>
             </div>
-            <SetuPreview onOpen={() => openProject(setuProject)} />
           </section>
           <FeaturedWork onSelect={openProject} />
           <CareerHighlights />

@@ -9,7 +9,7 @@ async function read(path) {
 }
 const html = await (await read("/")).text();
 assert.ok(
-  html.includes("portfolio-project-previews"),
+  html.includes("portfolio-geospatial-work"),
   "Latest portfolio release marker is missing",
 );
 const assets = [...html.matchAll(/(?:src|href)="([^\"]+\.(?:js|css))"/g)].map(
@@ -38,6 +38,8 @@ assert.ok(
 );
 const projects = await (await read("/api/projects")).json();
 for (const title of [
+  "GeoShift",
+  "Multimodal Property Valuation",
   "Nexus Agile",
   "TrafficPulse",
   "MindSettler",
